@@ -115,18 +115,17 @@
     heroVideo: "",
     heroVideoCaption: "",
     heroSlides: [
-      { image: g("c12-bozaci-01"), caption: "ConcepT 12 Bozacı — tamamlandı" },
-      { image: g("life12-01"), caption: "ConcepT Life 12 — yapımı sürüyor" },
-      { image: g("concept-15-b-01"), caption: "ConcepT 15 — tamamlandı, Arifiye" },
-      { image: g("yerleske-03"), caption: "ConcepT 15 — Arifbey, Arifiye" },
-      { image: g("karaman-01"), caption: "Karaman Villa — tamamlandı" },
-      { image: g("ks-villa-08"), caption: "K.S Villa" },
-      { image: g("kirkpinar-04"), caption: "Kırkpınar Villa — Sapanca" },
-      { image: g("ba-villa-01"), caption: "B.A Villa — tasarım" },
-      { image: g("c12-bozaci-16"), caption: "ConcepT 12 Bozacı — tasarım görseli" },
-      { image: g("kokumer-y-03"), caption: "Kökümer Villaları — Serdivan" },
-      { image: g("mt-tanta-05"), caption: "M.T Tanta İş Merkezi — Sapanca" },
-      { image: g("ns-villa-02"), caption: "N.S Villa — Esentepe, Serdivan" }
+      // 21 Kas 2026 (Ferhat): yalnızca BİTMİŞ projelerin GERÇEK, YATAY (en az 1600 px) fotoğrafları.
+      // Render ve dikey fotoğraf koymayın: tam ekranda dikey kare kırpılıp büyütülünce bulanıklaşıyor.
+      { image: g("kirkpinar-01"), caption: "Kırkpınar Villa — Sapanca, tamamlandı" },
+      { image: g("c12-bozaci-09"), caption: "ConcepT 12 Bozacı — Arifiye, tamamlandı" },
+      { image: g("lapis-y-06"), caption: "Lapis by Dağtepe — Akyazı, tamamlandı" },
+      { image: g("goynuklu-01"), caption: "Göynüklü Ömer Usta — tamamlandı" },
+      { image: g("c12-bozaci-05"), caption: "ConcepT 12 Bozacı — bahçe cephesi" },
+      { image: g("mt-tanta-03"), caption: "M.T Tanta İş Merkezi — Sapanca, tamamlandı" },
+      { image: g("c12-bozaci-w200047"), caption: "ConcepT 12 Bozacı — teslim edilen daire" },
+      { image: g("goynuklu-04"), caption: "Göynüklü Ömer Usta — cephe" },
+      { image: g("goynuklu-14"), caption: "Göynüklü Ömer Usta — bahçe" }
     ],
 
     /* ---------- MANİFESTO ---------- */
