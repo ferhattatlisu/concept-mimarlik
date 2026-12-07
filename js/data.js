@@ -74,12 +74,15 @@
        üretilir (js/main.js -> projectTitle, info). h1: ana sayfanın ekranda görünmeyen ana başlığı.
     */
     seo: {
-      homeTitle: "Concept Mimarlık İnşaat | Sakarya Serdivan Mimarlık ve İnşaat",
+      // 7 Ara 2026 (yol haritası madde 12, marka ayrımı): başlıklarda hep "Concept Mimarlık Sakarya" geçsin; Google
+      // "concept mimarlık" aramasını İstanbul'daki Konsept/Concept firmalarıyla karıştırıyor.
+      homeTitle: "Concept Mimarlık Sakarya | Serdivan Mimarlık ve İnşaat Firması",
       homeDescription: "Serdivan, Sakarya'da mimari proje, 3B görselleştirme, inşaat ve iç mekân uygulaması. Sapanca, Arifiye ve Kocaeli'de 120'yi aşkın villa, konut ve ticari proje.",
       aboutDescription: "Mimar Muhammet Sefa Topçu'nun yürüttüğü, Serdivan merkezli mimarlık ve inşaat firması. Hizmetlerimiz, ofisimiz ve iletişim: Köprübaşı Mah. Aralık Cad. No: 27/B.",
       h1: "Concept Mimarlık İnşaat — Sakarya Serdivan'da mimari proje, inşaat ve iç mekân uygulaması",
-      suffix: "Concept Mimarlık",
-      projectsTitle: "Projelerimiz — Villa, Konut ve Ticari Yapılar"
+      suffix: "Concept Mimarlık Sakarya",
+      projectsTitle: "Projelerimiz — Villa, Konut ve Ticari Yapılar",
+      servicesDescription: "Sakarya'da villa projesi ve yapımı, Sapanca'da villa, anahtar teslim inşaat, mimari proje, iç mimarlık, ruhsat ve proje takibi. Serdivan'daki ofisimizden."
     },
 
     // Değişen proje adresleri (eski slug -> yeni slug); eski bağlantılar yeni sayfaya yönlenir
@@ -3922,13 +3925,305 @@
     ],
 
     /* ---------- HİZMETLER ---------- */
+    // href (7 Ara 2026): satır, o hizmetin kendi sayfasına bağlanır (aşağıdaki hizmetSayfalari). Boşsa Hakkımızda'ya gider.
     services: [
-      { title: "Mimari Proje", short: "Arsanıza özel villa, konut ve ticari yapı.", text: "Arsanıza ve ihtiyacınıza göre mimari proje hazırlıyoruz: villa, konut, site ve ticari yapılar. Proje çizimi, cephe tasarımı ve proje takibini aynı ekip yürütür." },
-      { title: "3 Boyutlu Görselleştirme", short: "Yapıyı inşaattan önce görün.", text: "Cepheyi, malzemeyi, bahçeyi ve havuzu üç boyutlu görsellerle önceden görürsünüz. Kararlar şantiyede değil, tasarım masasında verilir." },
-      { title: "İnşaat ve Taahhüt", short: "Temelden anahtar teslimine.", text: "Çizdiğimiz yapıyı kendi ekibimizle inşa ediyoruz. Temel, kaba inşaat, yalıtım, şap ve ince işlerin her aşamasını paylaşır, işi anahtar teslim tamamlarız." },
-      { title: "İç Mekân Tasarım ve Uygulama", short: "Konut, otel, mağaza ve ofis.", text: "İç mekânı tasarlar ve yerinde uygularız: mutfak, banyo, asma tavan ve gizli ışık, seramik, boya ve dekorasyon." },
+      { title: "Mimari Proje", short: "Arsanıza özel villa, konut ve ticari yapı.", text: "Arsanıza ve ihtiyacınıza göre mimari proje hazırlıyoruz: villa, konut, site ve ticari yapılar. Proje çizimi, cephe tasarımı ve proje takibini aynı ekip yürütür.", href: "/hizmetler/mimari-proje/" },
+      { title: "3 Boyutlu Görselleştirme", short: "Yapıyı inşaattan önce görün.", text: "Cepheyi, malzemeyi, bahçeyi ve havuzu üç boyutlu görsellerle önceden görürsünüz. Kararlar şantiyede değil, tasarım masasında verilir.", href: "/hizmetler/villa-projesi-ve-yapimi/" },
+      { title: "İnşaat ve Taahhüt", short: "Temelden anahtar teslimine.", text: "Çizdiğimiz yapıyı kendi ekibimizle inşa ediyoruz. Temel, kaba inşaat, yalıtım, şap ve ince işlerin her aşamasını paylaşır, işi anahtar teslim tamamlarız.", href: "/hizmetler/anahtar-teslim-insaat/" },
+      { title: "İç Mekân Tasarım ve Uygulama", short: "Konut, otel, mağaza ve ofis.", text: "İç mekânı tasarlar ve yerinde uygularız: mutfak, banyo, asma tavan ve gizli ışık, seramik, boya ve dekorasyon.", href: "/hizmetler/ic-mimarlik-ve-uygulama/" },
       { title: "Cephe Tasarımı ve Uygulaması", short: "Taş, tuğla ve panel kaplamalar.", text: "Yeni ya da mevcut yapılarda cephe tasarımı ve uygulaması: doğal taş, kültür tuğlası, bordex ve betopan kaplamalar." },
       { title: "Tadilat ve Ek Yapılar", short: "Veranda, havuz, yenileme.", text: "Mevcut evlere veranda ve havuz ekliyor, mutfak ve banyo yeniliyor, eski yapıları baştan ele alıyoruz." }
+    ],
+
+    /* ---------- HİZMET SAYFALARI (7 Ara 2026, SEO yol haritası madde 9) ----------
+       Her biri /hizmetler/<slug>/ adresinde ayrı sayfa olur (araclar/uret.js üretir); /hizmetler/ hepsini listeler.
+       baslik: sayfadaki ana başlık · seoBaslik: Google'da görünen başlık (sonuna " | Concept Mimarlık Sakarya" eklenir)
+       seoAciklama: Google açıklaması (en çok ~160 harf) · kisa: alt bilgideki ve proje künyesindeki kısa ad · tanim: hizmet listelerindeki tek satırlık açıklama
+       ozet: başlığın altındaki "kısaca" paragrafı (yapay zekâ aramaları bu tür doğrudan cevapları alıntılar)
+       bolumler: { baslik, metin: [paragraflar], liste: [maddeler], sirali: true ise numaralı liste }
+       sss: sık sorulan sorular { s: soru, c: cevap } · projeler: ilgili projelerin slug'ları · ilgili: diğer hizmet slug'ları
+       Kural: fiyat, süre ve teyit edilmemiş bilgi yazılmaz; örnekler sitedeki proje metinlerinden alınır.
+    */
+    hizmetlerGiris: "Serdivan'daki ofisimizden Sakarya ve Kocaeli'de mimari proje, üç boyutlu görselleştirme, inşaat ve iç mekân uygulaması yapıyoruz. Her hizmetin nasıl yürüdüğünü, sık sorulan soruları ve örnek projelerimizi aşağıdaki sayfalarda bulabilirsiniz.",
+    hizmetSayfalari: [
+      {
+        slug: "villa-projesi-ve-yapimi",
+        kisa: "Villa projesi ve yapımı",
+        tanim: "Projeden anahtar teslimine, Sakarya'da villa.",
+        baslik: "Sakarya'da villa projesi ve villa yapımı",
+        seoBaslik: "Villa Projesi ve Villa Yapımı",
+        seoAciklama: "Sakarya'da villa projesi ve yapımı: imar, 3B tasarım, ruhsat, şantiye ve anahtar teslim aynı ekipte. Kırkpınar, Karaman ve Kökümer villalarımızı inceleyin.",
+        kapak: g("kirkpinar-01"),
+        bolgeler: ["Serdivan", "Sapanca", "Arifiye", "Akyazı", "Adapazarı", "Erenler"],
+        ozet: "Concept Mimarlık İnşaat, Sakarya'da villanın mimari projesini çizer, üç boyutlu görsellerle sizinle birlikte netleştirir ve inşaatını kendi ekibiyle anahtar teslim tamamlar. Sapanca, Serdivan, Akyazı ve Karaman'da villalar tasarlayıp inşa ettik; projelerin mimarı Muhammet Sefa Topçu'dur.",
+        bolumler: [
+          { baslik: "Çizen de yapan da aynı ekip",
+            metin: [
+              "Villa işlerinde en çok yaşanan sorun, projeyi çizenle inşaatı yapanın ayrı olmasıdır: şantiyede projede olmayan kararlar verilir, sorumluluk paylaşılamaz. Biz villanın mimari projesini çizer, aynı ekiple inşa ederiz.",
+              "Sapanca'daki Kırkpınar Villa'da, Karaman Villa'da ve Akyazı'daki M.A Villa'da tasarımı yapan ekip şantiyeyi de yürüttü. Böylece üç boyutlu görselde onaylanan cephe, malzeme ve bahçe düzeni bitmiş yapıda aynen karşınıza çıkar."
+            ] },
+          { baslik: "Önce üç boyutlu görürsünüz",
+            metin: [
+              "Cepheyi, malzemeyi, bahçeyi ve havuzu inşaat başlamadan üç boyutlu görsellerle birlikte çalışırız. Taş mı sıva mı, ahşap görünümlü kaplama mı; havuz nereye, teras ne büyüklükte: bu kararlar tasarım masasında verilir, şantiyede değiştirmek gerekmez.",
+              "Proje sayfalarımızda aynı villanın 3B görselini ve bitmiş hâlini yan yana görebilirsiniz; Karaman Villa'da iç mekânlar da önce görselle tasarlandı."
+            ] },
+          { baslik: "Villa yapımı adım adım", sirali: true,
+            liste: [
+              "Arsa ve imar: belediyeden alınan imar durumuna, arsanın eğimine, yönüne ve manzarasına bakarız.",
+              "Mimari proje ve 3B: plan, cephe, bahçe ve havuz üç boyutlu görsellerle netleşir.",
+              "Ruhsat: zemin etüdü, statik, elektrik ve mekanik projelerle ruhsat dosyası hazırlanır; proje takibini biz yürütürüz.",
+              "Kaba inşaat: hafriyat, temel, karkas ve çatı; beton dökümleri yapı denetim ve laboratuvar kontrolleriyle ilerler.",
+              "Cephe ve ince işler: yalıtım, cephe kaplaması, doğramalar, yerden ısıtma, şap, seramik ve boya.",
+              "Havuz, bahçe ve teslim: havuz, bahçe duvarı ve çevre düzeniyle birlikte anahtar teslim."
+            ] },
+          { baslik: "Sakarya'da sağlam temel",
+            metin: [
+              "Sakarya deprem riski yüksek bir il. Bu yüzden zemin etüdü ve statik proje bizim için işin başıdır. Karaman Villa'nın temeli C25/30 betonla atıldı ve yapı denetim ile laboratuvar kontrollerinden geçti; ConcepT 12 Bozacı radye temel üzerine C30 betonla yükseldi.",
+              "Temel demirinden cephe kaplamasına kadar her aşamayı fotoğraf ve videoyla paylaşırız; işveren, villasının temelinde ne olduğunu bilir."
+            ] },
+          { baslik: "Modern de klasik de",
+            metin: [
+              "Antrasit ve beyaz yüzeyli, geniş camlı modern villalar (Kırkpınar Villa, S.T Villa), doğal taş kaplamalı ve silindirik kuleli yapılar (Kökümer Villaları), sütunlu girişli, kemerli pencereli klasik villalar (K.S Villa, Ş.A Villa) tasarladık ve inşa ettik. Üslubu sizin isteğiniz ve arsanın karakteri belirler."
+            ] }
+        ],
+        sss: [
+          { s: "Villa projesi ve inşaatını aynı firmaya vermenin avantajı ne?", c: "Tasarım kararları şantiyede kaybolmaz. Projeyi çizen ekip uygulamayı da yürüttüğü için sorumluluk tek yerde toplanır; bir değişiklik gerekirse önce görselde denenir, sonra uygulanır." },
+          { s: "Villa yapımının maliyeti neye göre belirlenir?", c: "Arsanın durumu, villanın büyüklüğü ve kat sayısı, malzeme seçimleri, havuz ve bahçe gibi kalemler maliyeti belirler. Arsanızın bilgileri ve istekleriniz netleşince projeye özel teklif hazırlarız." },
+          { s: "Villa ne kadar sürede biter?", c: "Süre; yapının büyüklüğüne, zemine, ruhsat sürecine ve mevsime bağlıdır. Takvimi projenize göre baştan konuşuruz; inşaat boyunca her aşamayı fotoğraf ve videoyla paylaşırız." },
+          { s: "Hangi bölgelerde villa yapıyorsunuz?", c: "Serdivan'daki ofisimizden Sakarya'da çalışıyoruz. Sapanca, Serdivan, Akyazı ve Karaman'da tamamladığımız ve yapımı süren villalar var; Kocaeli'de de tasarım projelerimiz bulunuyor." },
+          { s: "Havuz ve bahçe de işin içinde mi?", c: "Evet. Kırkpınar Villa'nın havuzunu mermer görünümlü kenar taşları ve taşma kanalıyla, Karaman Villa'nın bahçe duvarını ve havuzunu villayla aynı iş kapsamında yaptık." },
+          { s: "Villamı inşaat başlamadan görebilir miyim?", c: "Evet. Cepheyi, iç mekânları, bahçeyi ve havuzu üç boyutlu görsellerle önceden gösteririz; kararlarınızı görsel üzerinde verirsiniz." }
+        ],
+        projeler: ["kirkpinar-villa", "karaman-villa", "st-villa", "sa-klasik-villa", "kokumer-villalari", "ks-villa", "ma-villa", "ns-villa"],
+        ilgili: ["sapanca-villa-yapimi", "anahtar-teslim-insaat", "mimari-proje", "ruhsat-ve-proje-takibi"]
+      },
+      {
+        slug: "sapanca-villa-yapimi",
+        kisa: "Sapanca'da villa yapımı",
+        tanim: "Göl çevresinin imar koşullarına uygun villa.",
+        baslik: "Sapanca'da villa yapımı",
+        seoBaslik: "Sapanca'da Villa Yapımı ve Villa Projesi",
+        seoAciklama: "Sapanca'da villa yapımı: göl çevresinde imar koşulları, eğimli arazi, 3B tasarım, havuz ve anahtar teslim. Kırkpınar Villa'yı yapan ekipten.",
+        kapak: g("kirkpinar-02"),
+        bolgeler: ["Sapanca"],
+        ozet: "Concept Mimarlık İnşaat, Sapanca'da villaların mimari projesini çizip inşaatını yapıyor. Kırkpınar'da projesini çizip havuzuna kadar inşa ettiğimiz villa tamamlandı, S.T Villa'nın yapımı sürüyor; Sapanca'da bir otelin oda ve ortak alanlarını ve bir iş merkezini de uyguladık.",
+        bolumler: [
+          { baslik: "Sapanca'da arsa: önce imar durumu",
+            metin: [
+              "Sapanca Gölü bir içme suyu kaynağı olduğu için gölün çevresindeki parsellerin bir bölümü koruma alanlarında kalır; buralarda yapılaşma koşulları daha sıkıdır. Aynı mahallede bile iki parselin izin verilen inşaat alanı, kat yüksekliği ve çekme mesafeleri farklı olabilir.",
+              "Bu yüzden Sapanca'daki işlere belediyeden alınan imar durumu belgesini ve arsanın yerini inceleyerek başlarız. Villanın büyüklüğü ve yerleşimi bu sınırlar içinde, manzarayı ve güneşi en iyi alacak şekilde çizilir."
+            ] },
+          { baslik: "Eğimli ve ağaçlık arazide tasarım",
+            metin: [
+              "Kırkpınar, İlmiye ve Hacımercan gibi bölgelerde arsalar çoğu zaman eğimli ve ağaçlıktır. Dağ Evi tasarımımızda yapıyı yamaca oturttuk; ahşap ve koyu metal yüzeyleri doğayla aynı tonda tuttuk, geniş teras ve boydan boya camlarla manzaraya açtık.",
+              "Eğimli arazide zemin etüdü, istinat duvarları ve yağmur suyunun yönetimi tasarımın parçasıdır; bunları mimari projeyle birlikte ele alırız."
+            ] },
+          { baslik: "Göl iklimine uygun malzeme",
+            metin: [
+              "Sapanca'da kışlar nemli ve yağışlı geçer; ısı ve su yalıtımı, doğrama seçimi ve cephe malzemesi bu yüzden önemlidir. Kırkpınar Villa'da antrasit ve beyaz yüzeyleri ahşap görünümlü dikey panellerle birlikte kullandık; geniş doğramalar salonu doğrudan bahçeye ve havuza açıyor."
+            ] },
+          { baslik: "Havuz ve bahçe villayla birlikte",
+            metin: [
+              "Sapanca'daki villalarda bahçe ve havuz, yapının kendisi kadar önemlidir. Kırkpınar Villa'nın havuzunu mermer görünümlü kenar taşları ve taşma kanalıyla aynı ekip uyguladı. Hacımercan'daki bir villa bahçesi için de taşma kenarlı havuz, ahşap teraslar, oturma alanları ve kapalı otopark tasarladık."
+            ] },
+          { baslik: "Sapanca'daki işlerimiz",
+            liste: [
+              "Kırkpınar Villa: projesini çizdiğimiz ve temelinden havuzuna kadar inşa ettiğimiz modern villa (tamamlandı).",
+              "S.T Villa: havuzlu bahçesiyle beyaz ve antrasit modern villa (yapımı sürüyor).",
+              "Sapanca Aqua Hotel & Spa: odaların, banyoların, soyunma alanlarının ve endüstriyel mutfağın tasarımı ve uygulaması.",
+              "M.T Tanta İş Merkezi: taş kaplamalı, zemin katı ticari üç katlı yapının mimarlığı ve yapımı.",
+              "Alaçatı Gibi Sapanca, Dağ Evi, M.E Villa İlmiye: Sapanca için hazırladığımız tasarımlar."
+            ] }
+        ],
+        sss: [
+          { s: "Sapanca'da göl kenarına villa yapılabilir mi?", c: "Gölün çevresindeki koruma alanlarında yapılaşma ya hiç yoktur ya da sınırlıdır; koşullar parselin göle uzaklığına ve imar planına göre değişir. Kesin cevabı parselin imar durumu belgesi verir; ada ve parsel bilginizi gönderirseniz birlikte bakarız." },
+          { s: "Sapanca'da villanın hem projesini hem inşaatını yapıyor musunuz?", c: "Evet. Kırkpınar Villa'nın projesini çizip inşaatını tamamladık; S.T Villa'da da projeyi biz çizdik ve inşaatı sürdürüyoruz." },
+          { s: "Sapanca'nın hangi bölgelerinde çalıştınız?", c: "Kırkpınar, İlmiye ve Hacımercan'da projelerimiz var; S.T Villa, M.T Tanta İş Merkezi ve Sapanca Aqua Hotel & Spa da Sapanca'da. Ofisimiz Serdivan'da, Sapanca'ya yakın." },
+          { s: "Villamı inşaat bitmeden görebilir miyim?", c: "Evet. Cephe, iç mekân, bahçe ve havuz üç boyutlu görsellerle önceden çalışılır; inşaat sürerken her aşamayı fotoğraf ve videoyla paylaşırız." },
+          { s: "Mevcut evime havuz ya da veranda ekletebilir miyim?", c: "Evet. Mevcut evlere veranda ve havuz ekliyor, mutfak ve banyo yeniliyoruz; ekin projesini ve uygulamasını birlikte yaparız." }
+        ],
+        projeler: ["kirkpinar-villa", "st-villa", "sapanca-aqua-hotel", "mt-tanta-is-merkezi", "dag-evi", "alacati-gibi-sapanca", "hacimercan-havuz", "me-villa-ilmiye"],
+        ilgili: ["villa-projesi-ve-yapimi", "ruhsat-ve-proje-takibi", "ic-mimarlik-ve-uygulama"]
+      },
+      {
+        slug: "anahtar-teslim-insaat",
+        kisa: "Anahtar teslim inşaat",
+        tanim: "Proje, ruhsat, şantiye ve ince işler tek ekipte.",
+        baslik: "Sakarya'da anahtar teslim inşaat",
+        seoBaslik: "Anahtar Teslim İnşaat",
+        seoAciklama: "Sakarya'da anahtar teslim inşaat: mimari proje, ruhsat, kaba inşaat, cephe, yerden ısıtma ve ince işler tek ekipte. ConcepT 12 ve ConcepT 15'i yapan ekipten.",
+        kapak: g("c12-bozaci-09"),
+        bolgeler: ["Serdivan", "Arifiye", "Sapanca", "Akyazı", "Adapazarı", "Erenler"],
+        ozet: "Anahtar teslim inşaatta işveren arsasını ve isteklerini getirir; mimari projeden ruhsata, kaba inşaattan ince işlere kadar her aşamayı tek ekip yürütür ve yapı kullanıma hazır teslim edilir. Concept Mimarlık İnşaat villaları ve kendi konut projelerini (ConcepT 12 Bozacı, ConcepT 15) Sakarya'da bu şekilde tamamladı.",
+        bolumler: [
+          { baslik: "Anahtar teslim ne demek?",
+            metin: [
+              "Anahtar teslim, bir yapının projesinin, inşaatının ve iç işlerinin tek bir yüklenici tarafından yürütülüp kullanıma hazır hâlde teslim edilmesidir. İşveren ayrı ayrı mimar, kalıpçı, tesisatçı ve seramikçi aramaz; tek muhatabı vardır.",
+              "İşin hangi kalemleri kapsadığı her projede sözleşmeyle netleşir. Bizde kapsam genellikle aşağıdaki aşamaların tamamıdır."
+            ] },
+          { baslik: "Kapsama neler girer?",
+            liste: [
+              "Mimari proje ve üç boyutlu görseller",
+              "Ruhsat için gereken projeler ve belediyedeki proje takibi",
+              "Hafriyat, temel, karkas, duvar ve çatı",
+              "Isı ve su yalıtımı, cephe kaplaması (doğal taş, kültür tuğlası, bordex, betopan)",
+              "Tesisat, yerden ısıtma ve şap",
+              "Seramik, boya, asma tavan ve gizli ışık, mutfak ve banyo",
+              "Bahçe duvarı, havuz ve çevre düzeni"
+            ] },
+          { baslik: "Kendi konut projelerimizde de aynı yöntem",
+            metin: [
+              "Arifiye Fatih Mahallesi'ndeki ConcepT 12 Bozacı'yı tasarlayıp inşa ettik: 12 daire, hepsi 3+1 ve 125 m²; radye temel, C30 beton, yerden ısıtma, 60x120 seramik, salon ve holde gizli ışıklı LED aydınlatma ve 450 m² yeşil alan.",
+              "Arifbey'deki ConcepT 15'te 3+1 (125 m²) ve 2+1 (98 m²) daireler yerden ısıtma ve LED spot aydınlatmayla tamamlandı. ConcepT 12 Neviye ve ConcepT Life 12'nin yapımı sürüyor."
+            ] },
+          { baslik: "Şantiyeyi saklamayız",
+            metin: [
+              "Temel demirinden cephe kaplamasına kadar her aşamayı fotoğraf ve videoyla paylaşırız; işveren, yapısının hangi gün hangi aşamada olduğunu bilir.",
+              "Proje sayfalarımızda bu aşamaları sırasıyla görebilirsiniz: ConcepT Life 12'de temel, karkas, cephe ve iskele, yerden ısıtma, duvar ve sıva aşamaları yayında."
+            ] }
+        ],
+        sss: [
+          { s: "Anahtar teslim inşaatta işverenin yapması gereken ne?", c: "Arsanın tapu ve imar bilgileri gibi resmi belgeleri ve isteklerinizi bize iletmeniz yeterli. Tasarım kararlarını üç boyutlu görseller üzerinden birlikte veririz; proje, şantiye ve teslimi biz yürütürüz." },
+          { s: "Malzemeleri ben seçebilir miyim?", c: "Evet. Cephe kaplaması, seramik, doğrama ve renkler gibi seçimleri üç boyutlu görseller üzerinde birlikte yaparız." },
+          { s: "İnşaat sürerken işin durumunu nasıl takip ederim?", c: "Her aşamayı fotoğraf ve videoyla paylaşırız; beton dökümleri yapı denetim ve laboratuvar kontrolleriyle ilerler." },
+          { s: "Yalnızca kaba inşaat, cephe ya da iç mekân işi de alıyor musunuz?", c: "Evet. Örneğin Kökümer Villaları'nın inşaatını ve cephe uygulamasını yürüttük, Z.T Tekstil'in mağaza cephesini yeniledik, Sapanca Aqua Hotel & Spa'nın odalarını ve ortak alanlarını uyguladık." },
+          { s: "Hangi tür yapıları anahtar teslim yapıyorsunuz?", c: "Villa ve müstakil evler, apartman ve konut siteleri ile iş merkezi gibi ticari yapılar. Sapanca'daki M.T Tanta İş Merkezi'nin mimarlığını ve yapımını üstlendik." }
+        ],
+        projeler: ["concept-12-bozaci", "concept-15", "concept-life-12", "concept-12-neviye", "karaman-villa", "mt-tanta-is-merkezi", "yazlik-villa", "kirkpinar-villa"],
+        ilgili: ["villa-projesi-ve-yapimi", "ruhsat-ve-proje-takibi", "ic-mimarlik-ve-uygulama"]
+      },
+      {
+        slug: "mimari-proje",
+        kisa: "Mimari proje",
+        tanim: "Plan, cephe ve 3B görsellerle mimari proje.",
+        baslik: "Serdivan ve Adapazarı'nda mimari proje",
+        seoBaslik: "Mimari Proje — Serdivan ve Adapazarı",
+        seoAciklama: "Serdivan ve Adapazarı'nda mimari proje çizimi: villa, apartman ve ticari yapı; 3B görselleştirme ve cephe tasarımı. 120'yi aşkın projesi olan ekip.",
+        kapak: g("ks-villa-01"),
+        bolgeler: ["Serdivan", "Adapazarı", "Sapanca", "Arifiye", "Akyazı", "Erenler", "Hendek"],
+        ozet: "Concept Mimarlık İnşaat, Serdivan'daki ofisinde villa, apartman, konut sitesi ve ticari yapıların mimari projesini çizer; cepheyi ve iç mekânı üç boyutlu görsellerle önceden gösterir. Projelerin mimarı Muhammet Sefa Topçu'dur; 2017'den bu yana Sakarya ve Kocaeli'de 120'yi aşkın proje hazırladık.",
+        bolumler: [
+          { baslik: "Mimari proje neleri kapsar?",
+            metin: [
+              "Mimari proje; yapının kat planlarını, kesitlerini, görünüşlerini ve vaziyet planını içerir ve ruhsat dosyasının temelidir. Biz bunu arsanın imar koşullarıyla ve sizin yaşam biçiminizle birlikte ele alırız: kaç oda olacağı, salonun nereye bakacağı, otopark, bahçe ve terasın nasıl kullanılacağı."
+            ] },
+          { baslik: "Üç boyutlu görselleştirme",
+            metin: [
+              "Her projeye üç boyutlu görselle başlarız. Cepheyi, malzemeyi, gündüz ve akşam ışığını, bahçeyi ve havuzu inşaattan önce görürsünüz. K.S Villa'da gündüz ve akşam ışığını birlikte çalıştık; ConcepT Life 12'nin görsellerinde iki blok, cephe renkleri ve ortak bahçe birlikte görülüyor.",
+              "Kararlar şantiyede değil, tasarım masasında verilir; bu da hem zamandan hem maliyetten tasarruf sağlar."
+            ] },
+          { baslik: "Cephe tasarımı",
+            metin: [
+              "Yeni ya da mevcut yapılarda cephe tasarlıyor ve uyguluyoruz: doğal taş, kültür tuğlası, bordex ve betopan kaplamalar. Kökümer Villaları'nda doğal taş ve silindirik kule, M.T Tanta İş Merkezi'nde taş kaplama ve yuvarlak pencereler, Göynüklü Ömer Usta'da cumbalı konak üslubu bu çalışmalardan bazıları."
+            ] },
+          { baslik: "Hangi yapılar için proje çiziyoruz?",
+            liste: [
+              "Villa ve müstakil ev: modern, klasik ya da taş ağırlıklı",
+              "Apartman ve konut sitesi: ConcepT 12, ConcepT 15 ve ConcepT Life 12 gibi kendi projelerimiz dahil",
+              "Ticari yapılar: iş merkezi, mağaza, kafe, otel ve düğün salonu",
+              "Cephe yenileme ve ek yapılar: veranda, havuz, yeni cephe"
+            ] },
+          { baslik: "Proje çizildikten sonra",
+            metin: [
+              "Mimari proje bittiğinde isterseniz inşaatı da biz yaparız; Kırkpınar Villa, Karaman Villa ve ConcepT 12 Bozacı bu şekilde tamamlandı. Projeyi çizen ekibin uygulamayı da yürütmesi, tasarımın şantiyede korunmasının en sağlam yoludur."
+            ] }
+        ],
+        sss: [
+          { s: "Mimari proje ile 3B görsel arasındaki fark ne?", c: "Mimari proje; planlar, kesitler ve görünüşlerden oluşan, ruhsat için belediyeye verilen teknik çizimlerdir. 3B görsel ise aynı yapının malzemesi, rengi ve ışığıyla gerçeğe yakın görüntüsüdür; kararları kolaylaştırır." },
+          { s: "Mimari proje ruhsat için yeterli mi?", c: "Tek başına yetmez. Ruhsat için mimari projenin yanında zemin etüdü raporu ile statik, elektrik ve mekanik projeler de gerekir. Bu projelerin hazırlanmasını ve belediyedeki proje takibini koordine ederiz." },
+          { s: "Mimari proje için hangi bilgiler gerekir?", c: "Arsanın ada ve parsel bilgisi, tapu ve belediyeden alınan imar durumu. Ardından kaç oda, kaç kat, otopark, havuz gibi isteklerinizi konuşuruz." },
+          { s: "Yalnızca proje çizdirebilir miyim?", c: "Evet, yalnızca mimari proje ve üç boyutlu görsel hazırladığımız işler de var. Projeler sayfamızdaki tasarımların bir bölümü bu tür çalışmalar." },
+          { s: "Mevcut binamın cephesini yenileyebilir misiniz?", c: "Evet. Cephe tasarımını yapıp uyguluyoruz; Z.T Tekstil'in mağaza cephesini ahşap görünümlü panellerle yeniledik." }
+        ],
+        projeler: ["ks-villa", "concept-life-12", "kokumer-villalari", "mt-tanta-is-merkezi", "goynuklu-omer-usta", "alacati-gibi-sapanca", "dag-evi", "concept-15"],
+        ilgili: ["villa-projesi-ve-yapimi", "ruhsat-ve-proje-takibi", "ic-mimarlik-ve-uygulama"]
+      },
+      {
+        slug: "ic-mimarlik-ve-uygulama",
+        kisa: "İç mimarlık ve uygulama",
+        tanim: "Konut, otel, kafe ve mağaza iç mekânları.",
+        baslik: "İç mimarlık ve iç mekân uygulaması",
+        seoBaslik: "İç Mimarlık ve İç Mekân Uygulaması",
+        seoAciklama: "Sakarya'da iç mimarlık ve uygulama: konut, otel, kafe ve mağaza iç mekânları. Mutfak, banyo, asma tavan, gizli ışık ve seramik; tasarlayan ekip uygular.",
+        kapak: g("c12-bozaci-11"),
+        bolgeler: ["Serdivan", "Sapanca", "Arifiye", "Akyazı", "Adapazarı"],
+        ozet: "Concept Mimarlık İnşaat iç mekânı tasarlar ve yerinde uygular: konutlarda mutfak, banyo, asma tavan ve gizli ışık; otel, kafe ve mağazalarda mekânın bütün kimliği. Sapanca Aqua Hotel & Spa'nın odaları ve ortak alanları, Serdivan'daki World of Bakery ve Göynüklü Ömer Usta bu işlerden bazıları.",
+        bolumler: [
+          { baslik: "Önce görsel, sonra uygulama",
+            metin: [
+              "İç mekânı da önce üç boyutlu görsellerle tasarlarız: renkler, malzemeler, aydınlatma ve mobilya yerleşimi uygulamadan önce görülür. Karaman Villa'da cephe ve iç mekânlar önce üç boyutlu görsellerle çalışıldı; villanın inşaatını da aynı ekip yaptı."
+            ] },
+          { baslik: "Konut iç mekânı",
+            metin: [
+              "ConcepT 12 Bozacı'nın dairelerinde yerden ısıtma, 60x120 seramik zemin, salon ve holde gizli ışıklı LED aydınlatma ve ebeveyn banyosu uyguladık. Serdivan Yazlık'taki villada duvar çıtaları ve kristal avizelerle klasik bir hava kurduk; banyolarda siyah mermer görünümlü kaplamaları altın rengi armatürlerle kullandık.",
+              "Mahmudiye'deki köy evinde tavanları ahşap kirişlerle kapladık; zeminlerde parlak gri seramik, banyolarda taş görünümlü kaplamalar kullandık."
+            ] },
+          { baslik: "Otel, kafe ve mağaza",
+            metin: [
+              "Sapanca Aqua Hotel & Spa'da odalarda gri ve ahşap tonları gizli aydınlatmayla birlikte kullandık; banyolarda büyük ebatlı taş görünümlü seramik, cam duş bölmeleri ve asma lavabolar, soyunma alanlarında ahşap kapaklı dolaplar ve doğal taş kaplı duvarlar uyguladık. Endüstriyel mutfakta paslanmaz tezgâhlar ve raf sistemleri yerinde kuruldu.",
+              "Serdivan'daki World of Bakery'de beyaz, çıtalı vitrin, aydınlatma, tezgâh ve oturma alanı aynı çizgide tasarlandı. Göynüklü Ömer Usta'da cephedeki kemerli pencere motifi tavanda ve duvarlarda tekrar ediyor; vitrinler, turkuaz tezgâhlar ve avizelerle bütünlüklü bir mekân kuruldu."
+            ] },
+          { baslik: "Uygulamada neler yapıyoruz?",
+            liste: [
+              "Mutfak ve banyo tasarımı ve yenilemesi",
+              "Asma tavan ve gizli ışık",
+              "Seramik ve zemin kaplamaları",
+              "Boya, duvar çıtası ve dekoratif yüzeyler",
+              "Vitrin, tezgâh ve ticari mekân donanımı",
+              "Dekorasyon ve aydınlatma seçimi"
+            ] }
+        ],
+        sss: [
+          { s: "İç mimarlık ile dekorasyon arasındaki fark nedir?", c: "Dekorasyon mobilya, renk ve aksesuar seçimidir. İç mimarlık ise mekânın planını, tavanını, aydınlatmasını, ıslak hacimlerini ve malzemelerini birlikte tasarlar; uygulama da buna göre yapılır." },
+          { s: "Yalnızca iç mekân işi alıyor musunuz?", c: "Evet. Sapanca Aqua Hotel & Spa'da odaları ve ortak alanları, Serdivan'daki World of Bakery'de vitrini ve iç mekânı tasarlayıp uyguladık." },
+          { s: "Banyo ve mutfak yenileme yapıyor musunuz?", c: "Evet. Mevcut evlerde mutfak ve banyoyu yeniliyor, gerekirse tesisatı, seramiği ve aydınlatmayı baştan ele alıyoruz." },
+          { s: "İç mekânı uygulamadan önce görebilir miyim?", c: "Evet. Renk, malzeme ve aydınlatmayı üç boyutlu görsellerle önceden gösteririz; kararları görsel üzerinde verirsiniz." },
+          { s: "Otel, kafe ve mağaza gibi ticari mekânlarda çalışıyor musunuz?", c: "Evet. Otel odaları ve endüstriyel mutfak, pastane, tatlıcı ve tekstil mağazası gibi ticari mekânları tasarlayıp uyguladık." }
+        ],
+        projeler: ["sapanca-aqua-hotel", "world-of-bakery", "goynuklu-omer-usta", "lapis-dagtepe", "karaman-villa", "yazlik-villa", "concept-12-bozaci", "mahmudiye-koy-evi"],
+        ilgili: ["mimari-proje", "anahtar-teslim-insaat", "villa-projesi-ve-yapimi"]
+      },
+      {
+        slug: "ruhsat-ve-proje-takibi",
+        kisa: "Ruhsat ve proje takibi",
+        tanim: "İmar durumundan iskâna, adım adım.",
+        baslik: "Ruhsat ve proje takibi",
+        seoBaslik: "Yapı Ruhsatı ve Proje Takibi",
+        seoAciklama: "Sakarya'da yapı ruhsatı adım adım: imar durumu, zemin etüdü, mimari ve mühendislik projeleri, yapı denetim, ruhsat ve iskân. Proje takibini biz yürütürüz.",
+        kapak: g("karaman-06"),
+        bolgeler: ["Serdivan", "Adapazarı", "Sapanca", "Arifiye", "Akyazı", "Erenler"],
+        ozet: "Bir yapının ruhsatı; imar durumu, zemin etüdü, mimari ve mühendislik projeleri ve yapı denetim sözleşmesiyle belediyeye yapılan başvurunun onaylanmasıyla alınır. Concept Mimarlık İnşaat mimari projeyi çizer; zemin etüdü ve mühendislik projelerinin hazırlanmasını ve belediyedeki proje takibini koordine eder.",
+        bolumler: [
+          { baslik: "Yapı ruhsatı adım adım", sirali: true,
+            metin: ["Adımlar ve istenen belgeler belediyeye, parselin durumuna ve yapının türüne göre değişebilir; genel sıra şöyledir:"],
+            liste: [
+              "İmar durumu: belediyeden parselin imar durumu belgesi alınır. Ne kadar inşaat alanı yapılabileceğini, kat sayısını ve çekme mesafelerini bu belge belirler.",
+              "Aplikasyon ve zemin etüdü: parselin sınırları arazide işaretlenir, zemin etüdü raporu hazırlanır.",
+              "Mimari proje: planlar, kesitler, görünüşler ve vaziyet planı imar koşullarına uygun çizilir.",
+              "Mühendislik projeleri: statik (betonarme), elektrik ve mekanik tesisat projeleri mimari projeye göre hazırlanır.",
+              "Yapı denetim: yapı denetim kuruluşuyla sözleşme yapılır; inşaat boyunca beton, demir ve diğer aşamalar bu kuruluşun denetiminde ilerler.",
+              "Ruhsat başvurusu: projeler ve belgeler belediyeye verilir; onaylanınca yapı ruhsatı düzenlenir ve inşaat başlar.",
+              "İskân: inşaat bitince yapı kullanma izin belgesi (iskân) için başvurulur; elektrik, su ve doğalgaz aboneliklerinin kalıcı olması için bu belge gerekir."
+            ] },
+          { baslik: "Sakarya'da dikkat edilenler",
+            metin: [
+              "Sakarya deprem riski yüksek bir il; zemin etüdü ve statik proje bu yüzden ruhsatın en önemli parçalarıdır. Sapanca Gölü çevresinde içme suyu havzası koruma alanları nedeniyle ek kısıtlar olabilir; parselin hangi koşullara tabi olduğunu imar durumu belgesi gösterir."
+            ] },
+          { baslik: "Biz ne yapıyoruz?",
+            metin: [
+              "Mimari projeyi çizer, üç boyutlu görsellerle onayınızı alırız; zemin etüdü ve mühendislik projelerinin hazırlanmasını koordine eder, belediyedeki proje takibini yürütürüz.",
+              "Anahtar teslim işlerde ruhsattan sonra şantiyeyi de biz yönetiriz. Karaman Villa'da olduğu gibi beton dökümleri yapı denetim ve laboratuvar kontrolleriyle ilerler; her aşamayı fotoğrafla paylaşırız."
+            ] }
+        ],
+        sss: [
+          { s: "Yapı ruhsatı için hangi belgeler gerekir?", c: "Genel olarak tapu, imar durumu, aplikasyon krokisi, zemin etüdü raporu, mimari, statik, elektrik ve mekanik projeler ile yapı denetim sözleşmesi istenir; belediyeye göre ek belge de istenebilir." },
+          { s: "Ruhsat ne kadar sürer?", c: "Süre; belediyenin iş yüküne, projelerin onay sürecine ve eksik belge olup olmamasına bağlıdır. Projeleri baştan eksiksiz hazırlamak süreci kısaltan en önemli şeydir." },
+          { s: "İskân nedir, neden gerekir?", c: "İskân, yani yapı kullanma izin belgesi, inşaatın ruhsata ve projeye uygun bittiğini gösterir. Kalıcı elektrik, su ve doğalgaz abonelikleri ve tapuda kat mülkiyeti işlemleri için gerekir." },
+          { s: "Projeyi siz çizerseniz ruhsat işlerini de siz mi takip ediyorsunuz?", c: "Evet. Mimari projeyi çizer, diğer projelerin hazırlanmasını ve belediyedeki proje takibini koordine ederiz." }
+        ],
+        projeler: ["karaman-villa", "concept-12-bozaci", "kirkpinar-villa", "concept-life-12"],
+        ilgili: ["mimari-proje", "anahtar-teslim-insaat", "sapanca-villa-yapimi"]
+      }
     ],
 
     /* ---------- GÜNCEL ---------- */
@@ -3966,6 +4261,16 @@
         { value: "120+", label: "Proje ve uygulama" },
         { value: "3",    label: "ConcepT konut projesi" },
         { value: "31 B", label: "Instagram takipçisi" }
+      ],
+      // Firma hakkında sık sorulanlar (7 Ara 2026): sayfada görünür, ayrıca yapısal veri (FAQPage) olarak üretilir.
+      // Yapay zekâ aramaları firmayı bu kısa, kendi başına anlaşılır cevaplardan tanır. Yalnızca teyitli bilgi yazılır.
+      sss: [
+        { s: "Concept Mimarlık İnşaat nerede?", c: "Sakarya'nın Serdivan ilçesinde: Köprübaşı Mah. Aralık Cad. No: 27/B, Serdivan / Sakarya. Telefon ve WhatsApp: 0534 020 90 56." },
+        { s: "Concept Mimarlık hangi hizmetleri veriyor?", c: "Mimari proje, üç boyutlu görselleştirme, inşaat ve taahhüt (anahtar teslim dahil), iç mekân tasarım ve uygulaması, cephe tasarımı ve uygulaması, tadilat ve ek yapılar." },
+        { s: "Hangi bölgelerde çalışıyorsunuz?", c: "Ağırlıklı olarak Sakarya'da: Serdivan, Adapazarı, Sapanca, Arifiye, Akyazı, Erenler ve Hendek. Kocaeli'de de projelerimiz var." },
+        { s: "Projelerin mimarı kim?", c: "Projelerimizi Mimar Muhammet Sefa Topçu yürütür." },
+        { s: "Yalnızca proje mi çiziyorsunuz, inşaat da yapıyor musunuz?", c: "İkisini de yapıyoruz. Kırkpınar Villa, Karaman Villa ve ConcepT 12 Bozacı'da mimari projeyi çizip inşaatı da kendi ekibimizle tamamladık." },
+        { s: "ConcepT 12, ConcepT 15 ve ConcepT Life 12 nedir?", c: "Tasarımını ve inşaatını kendimiz üstlendiğimiz konut projeleri. ConcepT 12 Bozacı ve ConcepT 15 Arifiye'de tamamlandı; ConcepT 12 Neviye ve ConcepT Life 12'nin yapımı sürüyor." }
       ]
     },
 
