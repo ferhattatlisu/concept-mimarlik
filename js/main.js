@@ -144,6 +144,12 @@
   function hizmetUrl(h) { return "/hizmetler/" + h.slug + "/"; }
   function hizmet(slug) { return HZ.filter(function (h) { return h.slug === slug; })[0]; }
   function projeBul(slug) { return S.projects.filter(function (p) { return p.slug === slug; })[0]; }
+  // Rehber yazıları (8 Ara 2026): /rehber/ ve /rehber/<slug>/ (data.js -> rehberler)
+  var RH = Array.isArray(S.rehberler) ? S.rehberler : [];
+  function rehberUrl(r) { return "/rehber/" + r.slug + "/"; }
+  function rehber(slug) { return RH.filter(function (r) { return r.slug === slug; })[0]; }
+  var AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+  function tarihTr(t) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t || ""); return m ? +m[3] + " " + AYLAR[+m[2] - 1] + " " + m[1] : ""; }
   // Proje künyesindeki "Hizmet" satırı: türe, bölgeye ve duruma göre en yakın hizmet sayfası
   function projeHizmeti(p) {
     var c = p.category, kural = c === "İç Mekân" ? "ic-mimarlik-ve-uygulama"
@@ -329,7 +335,7 @@
     return t || (S.projectTabs[0] ? S.projectTabs[0].id : "");
   }
   // Üst menüde seçili görünen adres; proje, tür ve bölge sayfalarında "Projeler"
-  var CUR_PATH = { home: "/", studio: "/hakkimizda/", service: "/hizmetler/", services: "/hizmetler/" }[PAGE] || (PAGE === "notfound" ? "" : "/projeler/");
+  var CUR_PATH = { home: "/", studio: "/hakkimizda/", service: "/hizmetler/", services: "/hizmetler/", guide: "/rehber/", guides: "/rehber/" }[PAGE] || (PAGE === "notfound" ? "" : "/projeler/");
   function isCurrent(href) {
     return href.indexOf("#") === -1 && newUrl(href) === CUR_PATH;
   }
@@ -375,7 +381,7 @@
     // Hizmet sayfaları (her sayfadan iç bağlantı)
     var hizmetler = HZ.map(function (h) {
       return '<li><a href="' + hizmetUrl(h) + '">' + esc(h.kisa) + "</a></li>";
-    }).join("");
+    }).join("") + (RH.length ? '<li><a href="/rehber/">Rehber yazıları</a></li>' : "");
     var social = (S.contact.social || []).map(function (s) {
       var ext = /^https?:/i.test(s.href);
       return '<li><a href="' + esc(s.href) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + esc(s.label) + "</a></li>";
@@ -920,6 +926,7 @@
     if (!h) { renderNotFound(); return; }
     var projeler = (h.projeler || []).map(projeBul).filter(Boolean);
     var ilgili = (h.ilgili || []).map(hizmet).filter(Boolean);
+    var yazilar = RH.filter(function (r) { return (r.hizmetler || []).indexOf(h.slug) !== -1; });
     var tel = S.contact.phone || "", ofis = S.offices[0] || {}, mimar = S.team[0] || {};
     var facts = [
       ["Bölge", (h.bolgeler || []).map(function (b) { var u = regionUrl(b); return u ? '<a href="' + u + '">' + esc(b) + "</a>" : esc(b); }).join(", ")],
@@ -928,14 +935,7 @@
       ["Telefon", tel ? '<a href="tel:' + esc(tel.replace(/\s/g, "")) + '">' + esc(tel) + "</a>" : ""],
       ["Örnekler", projeler.length ? '<a href="#projeler">' + projeler.length + " proje</a>" : ""]
     ].filter(function (f) { return f[1]; });
-    var bolumler = (h.bolumler || []).map(function (b) {
-      var liste = (b.liste || []).map(function (li) { return "<li>" + esc(li) + "</li>"; }).join("");
-      return '<div class="hz-bolum rv">' +
-        '<h2 class="hz-h2">' + esc(b.baslik) + "</h2>" +
-        (b.metin || []).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") +
-        (liste ? (b.sirali ? '<ol class="hz-list is-ordered">' + liste + "</ol>" : '<ul class="hz-list">' + liste + "</ul>") : "") +
-      "</div>";
-    }).join("");
+    var bolumler = (h.bolumler || []).map(bolumHTML).join("");
     main.innerHTML = '' +
       '<section class="t-cream" data-theme="light">' +
         '<div class="shead hz-head">' +
@@ -957,6 +957,13 @@
           '<div class="sec-head rv"><h2 class="label">İlgili projeler</h2><span class="label mute">' + pad2(projeler.length) + "</span></div>" +
           '<div class="plist" data-view="izgara">' + projeler.map(projeKarti).join("") + "</div>" +
         "</section>") +
+      (!yazilar.length ? "" :
+        '<section class="svc t-light" data-theme="light">' +
+          '<div class="svc-grid">' +
+            '<div class="svc-head rv"><p class="label">Rehber</p><h2>Başlamadan önce okuyun.</h2></div>' +
+            '<div class="svc-list">' + yazilar.map(rehberSatiri).join("") + "</div>" +
+          "</div>" +
+        "</section>") +
       (!ilgili.length ? "" :
         '<section class="svc t-cream" data-theme="light">' +
           '<div class="svc-grid">' +
@@ -965,6 +972,100 @@
           "</div>" +
         "</section>");
     setMeta((h.seoBaslik || h.baslik) + SUFFIX, h.seoAciklama || clip(h.ozet));
+  }
+
+  /* ------------------------------------------------------------------
+     REHBER YAZILARI (8 Ara 2026, SEO yol haritası madde 13)
+     /rehber/ liste, /rehber/<slug>/ tek yazı. İçerik data.js -> rehberler.
+     ------------------------------------------------------------------ */
+  function rehberSatiri(r, i) {
+    return '<a class="svc-row rv" href="' + rehberUrl(r) + '">' +
+      '<span class="svc-no">' + pad2(i + 1) + "</span>" +
+      '<span class="svc-name">' + esc(r.kisa) + "</span>" +
+      '<span class="svc-desc">' + esc(r.tanim || "") + "</span>" +
+      '<span class="svc-go">' + esc(L.more) + " <i>→</i></span></a>";
+  }
+  function bolumHTML(b) {
+    var liste = (b.liste || []).map(function (li) { return "<li>" + esc(li) + "</li>"; }).join("");
+    return '<div class="hz-bolum rv">' +
+      '<h2 class="hz-h2">' + esc(b.baslik) + "</h2>" +
+      (b.metin || []).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") +
+      (liste ? (b.sirali ? '<ol class="hz-list is-ordered">' + liste + "</ol>" : '<ul class="hz-list">' + liste + "</ul>") : "") +
+    "</div>";
+  }
+
+  function renderGuide() {
+    var r = rehber(body.getAttribute("data-id") || "");
+    if (!r) { renderNotFound(); return; }
+    var projeler = (r.projeler || []).map(projeBul).filter(Boolean);
+    var hizmetler = (r.hizmetler || []).map(hizmet).filter(Boolean);
+    var tel = S.contact.phone || "";
+    var facts = [
+      ["Yayın", esc(tarihTr(r.yayin))],
+      ["Güncelleme", r.guncelleme && r.guncelleme !== r.yayin ? esc(tarihTr(r.guncelleme)) : ""],
+      ["Hazırlayan", esc(BRAND)],
+      ["Telefon", tel ? '<a href="tel:' + esc(tel.replace(/\s/g, "")) + '">' + esc(tel) + "</a>" : ""],
+      ["Kaynaklar", (r.kaynaklar || []).length ? '<a href="#kaynaklar">' + r.kaynaklar.length + " kaynak</a>" : ""]
+    ].filter(function (f) { return f[1]; });
+    var kaynaklar = (r.kaynaklar || []).map(function (k) {
+      return "<li>" + (k.url ? '<a href="' + esc(k.url) + '" target="_blank" rel="noopener">' + esc(k.ad) + "</a>" : esc(k.ad)) + "</li>";
+    }).join("");
+    main.innerHTML = '' +
+      '<section class="t-cream" data-theme="light">' +
+        '<div class="shead hz-head">' +
+          '<p class="label rv"><a href="/rehber/">Rehber</a> · ' + esc(BRAND) + "</p>" +
+          '<h1 class="shead-title rv" style="--d:.1s">' + esc(r.baslik) + "</h1>" +
+          '<p class="hz-ozet rv" style="--d:.2s">' + esc(r.ozet) + "</p>" +
+        "</div>" +
+        (r.kapak ? '<div class="hz-cover rv">' + media(r.kapak, r.kisa + " — " + BRAND, 2000, "", true) + "</div>" : "") +
+      "</section>" +
+      '<section class="t-light" data-theme="light">' +
+        '<div class="pinfo">' +
+          '<dl class="pfacts rv">' + facts.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + f[1] + "</dd></div>"; }).join("") + "</dl>" +
+          '<div class="hz-text">' + (r.bolumler || []).map(bolumHTML).join("") +
+            (kaynaklar ? '<div class="hz-bolum hz-kaynaklar rv" id="kaynaklar"><h2 class="hz-h2">Kaynaklar</h2><ol class="hz-list is-ordered">' + kaynaklar + "</ol></div>" : "") +
+            (r.not ? '<p class="hz-not rv">' + esc(r.not) + "</p>" : "") +
+          "</div>" +
+        "</div>" +
+      "</section>" +
+      sssHTML(r.sss, "Merak edilenler.", "t-cream") +
+      (!projeler.length ? "" :
+        '<section class="t-light hz-projeler" data-theme="light" id="projeler">' +
+          '<div class="sec-head rv"><h2 class="label">' + esc(r.projeBaslik || "İlgili projeler") + '</h2><span class="label mute">' + pad2(projeler.length) + "</span></div>" +
+          '<div class="plist" data-view="izgara">' + projeler.map(projeKarti).join("") + "</div>" +
+        "</section>") +
+      (!hizmetler.length ? "" :
+        '<section class="svc t-cream" data-theme="light">' +
+          '<div class="svc-grid">' +
+            '<div class="svc-head rv"><p class="label">İlgili hizmetler</p><h2>' + esc(L.servicesTitle) + "</h2></div>" +
+            '<div class="svc-list">' + hizmetler.map(hizmetSatiri).join("") + "</div>" +
+          "</div>" +
+        "</section>");
+    setMeta((r.seoBaslik || r.baslik) + SUFFIX, r.seoAciklama || clip(r.ozet));
+  }
+
+  function renderGuides() {
+    main.innerHTML = '' +
+      '<section class="t-cream" data-theme="light">' +
+        '<div class="shead hz-head">' +
+          '<p class="label rv">' + esc(BRAND) + "</p>" +
+          '<h1 class="shead-title rv" style="--d:.1s">Rehber</h1>' +
+          (S.rehberGiris ? '<p class="hz-ozet rv" style="--d:.2s">' + esc(S.rehberGiris) + "</p>" : "") +
+        "</div>" +
+      "</section>" +
+      '<section class="svc t-light" data-theme="light">' +
+        '<div class="svc-grid">' +
+          '<div class="svc-head rv"><p class="label">Yazılar</p><h2>Arsadan ruhsata.</h2></div>' +
+          '<div class="svc-list">' + RH.map(rehberSatiri).join("") + "</div>" +
+        "</div>" +
+      "</section>" +
+      '<section class="svc t-cream" data-theme="light">' +
+        '<div class="svc-grid">' +
+          '<div class="svc-head rv"><p class="label">Hizmetler</p><h2>' + esc(L.servicesTitle) + "</h2></div>" +
+          '<div class="svc-list">' + HZ.map(hizmetSatiri).join("") + "</div>" +
+        "</div>" +
+      "</section>";
+    setMeta("Rehber — Sakarya'da Arsa, İmar ve Villa Yapımı" + SUFFIX, S.rehberAciklama || clip(S.rehberGiris));
   }
 
   function renderServices() {
@@ -1365,6 +1466,8 @@
     else if (PAGE === "studio") renderStudio();
     else if (PAGE === "service") renderService();
     else if (PAGE === "services") renderServices();
+    else if (PAGE === "guide") renderGuide();
+    else if (PAGE === "guides") renderGuides();
     else if (PAGE === "notfound") renderNotFound();
     else renderHome();
 
@@ -1426,6 +1529,16 @@
       HZ.forEach(function (h) {
         r.push({ url: hizmetUrl(h), page: "service", id: h.slug, title: h.baslik, kisa: h.kisa, ozet: h.ozet, cover: h.kapak,
           bolgeler: h.bolgeler || [], sss: h.sss || [], projeler: (h.projeler || []).filter(projeBul).map(function (s) { return "/projeler/" + s + "/"; }) });
+      });
+    }
+    if (RH.length) {
+      r.push({ url: "/rehber/", page: "guides" });
+      RH.forEach(function (x) {
+        r.push({ url: rehberUrl(x), page: "guide", id: x.slug, title: x.baslik, kisa: x.kisa, ozet: x.ozet, cover: x.kapak,
+          yayin: x.yayin, guncelleme: x.guncelleme || x.yayin, sss: x.sss || [],
+          kaynaklar: (x.kaynaklar || []).map(function (k) { return k.url; }).filter(Boolean),
+          hizmetler: (x.hizmetler || []).filter(hizmet).map(function (s) { return "/hizmetler/" + s + "/"; }),
+          projeler: (x.projeler || []).filter(projeBul).map(function (s) { return "/projeler/" + s + "/"; }) });
       });
     }
     S.projectTabs.forEach(function (t) { r.push({ url: tabUrl(t), page: "projects", sekme: t.id }); });

@@ -4226,6 +4226,111 @@
       }
     ],
 
+    /* ---------- REHBER YAZILARI (8 Ara 2026, SEO yol haritası madde 13) ----------
+       Her biri /rehber/<slug>/ adresinde ayrı sayfa olur (araclar/uret.js üretir); /rehber/ hepsini listeler.
+       Alanlar hizmet sayfalarıyla aynı (baslik, seoBaslik, seoAciklama, kisa, tanim, kapak, ozet, bolumler, sss, projeler)
+       ve ek olarak: yayin / guncelleme (YYYY-AA-GG), hizmetler (ilgili hizmet slug'ları; o hizmet sayfası da bu yazıya bağlanır),
+       kaynaklar: { ad, url } (yazıdaki her bilginin dayandığı resmi metin ya da kurum sayfası), not: sayfanın sonundaki uyarı,
+       projeBaslik: ilgili projeler bölümünün başlığı. rehberAciklama: /rehber/ sayfasının Google açıklaması.
+       Kural: yalnız kaynağı belli, doğrulanmış bilgi; fiyat yok. Mevzuat değişirse yazı ve "guncelleme" tarihi birlikte güncellenir.
+    */
+    rehberGiris: "Arsa almadan, proje çizdirmeden ya da ruhsata başvurmadan önce sorulan soruları resmi kaynaklara dayanarak yanıtladığımız kısa yazılar.",
+    rehberAciklama: "Sakarya ve Sapanca'da arsa, imar durumu, göl koruma alanları ve yapı ruhsatı üzerine resmi kaynaklara dayanan kısa rehber yazıları.",
+    rehberler: [
+      {
+        slug: "sapanca-villa-imar",
+        kisa: "Sapanca'da villa ve imar",
+        tanim: "Arsa almadan önce imar durumu, göl koruma alanları, kıyı, zemin ve ruhsat.",
+        baslik: "Sapanca'da villa yaptırırken imar: arsayı almadan önce neye bakılır?",
+        seoBaslik: "Sapanca'da Villa İçin İmar: Göl Koruma Alanları ve Ruhsat",
+        seoAciklama: "Sapanca'da villa arsası almadan önce: imar durumu belgesi, içme suyu havzası koruma alanları, Kıyı Kanunu, zemin etüdü ve ruhsat. Kaynaklı kısa rehber.",
+        kapak: g("st-villa-06"),
+        yayin: "2026-12-08",
+        guncelleme: "2026-12-08",
+        ozet: "Sapanca'da bir arsaya villa yapılıp yapılamayacağını, o parselin imar durumu belgesi ile göl çevresindeki koruma kuralları birlikte belirler. Sapanca Gölü Sakarya ve Kocaeli'ye su verdiği için göle yakın arsalarda yapılaşma İçme-Kullanma Suyu Havzalarının Korunmasına Dair Yönetmelik ile sınırlanır; göl kıyısında ayrıca Kıyı Kanunu uygulanır. Bu yazıda arsayı almadan ve projeye başlamadan önce hangi belgeye, hangi kuruma bakılacağını kaynaklarıyla topladık.",
+        bolumler: [
+          { baslik: "Önce parseli tanıyın: tapu ve ada/parsel",
+            metin: [
+              "Her şey ada ve parsel numarasıyla başlar. Parselin konumu, yüzölçümü ve tapudaki niteliği (arsa, tarla, bahçe gibi) Tapu ve Kadastro Genel Müdürlüğü'nün Parsel Sorgu uygulamasında görülebilir.",
+              "Satış ilanındaki \"imarlı\" ya da \"villa imarlı\" ifadesi bir belge değildir. Arsada ne yapılabileceği ancak resmi belgeyle kesinleşir."
+            ] },
+          { baslik: "İmar durumu belgesi: arsada ne yapılabileceğini gösteren belge",
+            metin: [
+              "Bir parselin hangi plan kararına tabi olduğu ve yapı nizamı, kat adedi ya da yükseklik, emsal, çekme mesafeleri gibi yapılaşma koşulları imar durumu belgesinde yazar. Sapanca'daki bir parsel için bu belge, ada ve parsel numarasıyla Sapanca Belediyesi'ne başvurularak alınır.",
+              "Sakarya büyükşehir olduğu için planlar kademelidir: nazım imar planlarını Sakarya Büyükşehir Belediyesi yapar ve onaylar, uygulama imar planlarını ilçe belediyesi hazırlar (5216 sayılı Büyükşehir Belediyesi Kanunu, madde 7). İmar durumu belgesi bu planların o parsele düşen hükmünü gösterir.",
+              "İmar planı dışında kalan alanlarda yapılaşma Plansız Alanlar İmar Yönetmeliği'ne göre değerlendirilir."
+            ] },
+          { baslik: "Göl ve içme suyu havzası: koruma alanları",
+            metin: [
+              "Sapanca Gölü Sakarya ve Kocaeli'nin su kaynağıdır; göl çevresindeki arsalar bu yüzden İçme-Kullanma Suyu Havzalarının Korunmasına Dair Yönetmelik'in koruma alanı kurallarına bağlıdır.",
+              "Yönetmeliğin 28 Ekim 2017'de Resmî Gazete'de yayımlanan metnine göre göllerin çevresinde dört koruma alanı vardır:"
+            ],
+            liste: [
+              "Mutlak koruma alanı: maksimum su seviyesinden itibaren yatayda 300 metre. Burada içme suyu ve kanalizasyon için zorunlu teknik tesisler dışında yeni yapı yapılamaz (madde 9).",
+              "Kısa mesafeli koruma alanı: mutlak koruma alanının sınırından itibaren 700 metre (madde 10).",
+              "Orta mesafeli koruma alanı: kısa mesafeli alanın sınırından itibaren 1000 metre (madde 11).",
+              "Uzun mesafeli koruma alanı: bunların dışında kalan havzanın tamamı (madde 12)."
+            ] },
+          { baslik: "Koruma alanında imar planı ne anlama gelir?",
+            metin: [
+              "Kısa mesafeli koruma alanında, belediye ve mücavir alan sınırları içinde yönetmeliğin yürürlüğe girdiği tarihte yürürlükte olan imar planları geçerlidir; ancak bu planların gelişme alanındaki yapılaşmamış kısımlarının iptaline yönelik revizyon yapılacağı da yazılıdır (madde 10). Orta mesafeli alanda bu planlar aynen geçerlidir (madde 11). İki alanda da havza koruma planı hazırlanıncaya kadar yoğunluğu ya da kirliliği artıran imar değişikliği yapılamaz.",
+              "Yönetmelikte sonradan değişiklikler yapıldı. Sapanca Gölü için havzaya özel koruma esaslarını belirleme çalışması da Su Yönetimi Genel Müdürlüğü koordinasyonunda İSU ve SASKİ ile yürütüldü. Bu yüzden göle yakın bir arsada, parselin hangi koruma alanında kaldığını ve orada neye izin verildiğini güncel metinden ve SASKİ'den teyit etmek gerekir."
+            ] },
+          { baslik: "Göl kıyısı: Kıyı Kanunu",
+            metin: [
+              "Sapanca Gölü doğal bir göldür ve kıyısı 3621 sayılı Kıyı Kanunu kapsamındadır. Kanuna göre kıyılar Devletin hüküm ve tasarrufu altındadır, herkesin eşit ve serbest yararlanmasına açıktır ve kanunda sayılan istisnalar dışında kıyıda yapı yapılamaz.",
+              "Kıyı kenar çizgisinden itibaren kara yönünde en az 100 metrelik alan sahil şerididir; burada da yapılaşma kısıtlıdır. Kıyıya yakın bir arsada kıyı kenar çizgisinin nereden geçtiğini belediyeden öğrenin."
+            ] },
+          { baslik: "Tarla, bahçe ve orman",
+            metin: [
+              "Tapuda niteliği tarla ya da bahçe olan, imar planı dışındaki bir parselde ifraz ve yapılaşma Plansız Alanlar İmar Yönetmeliği ile 5403 sayılı Toprak Koruma ve Arazi Kullanımı Kanunu'na göre değerlendirilir. Orman sınırına giren ya da ormana bitişik parsellerde orman mevzuatı da ayrıca uygulanır.",
+              "Böyle bir arsada villa yapılabileceğini resmi belgeyle görmeden karar vermemek gerekir."
+            ] },
+          { baslik: "Zemin ve deprem",
+            metin: [
+              "Türkiye Bina Deprem Yönetmeliği'ne göre bina projesi, zemin ve temel araştırmasının verileriyle hazırlanır; temel çözümü bu rapora göre belirlenir. Bu yüzden zemin etüdünü mimari proje başlamadan yaptırmak gerekir.",
+              "Parselin deprem tehlikesi, AFAD'ın Türkiye Deprem Tehlike Haritaları uygulamasından koordinatla sorgulanabilir."
+            ] },
+          { baslik: "Ruhsata giden yol",
+            metin: [
+              "3194 sayılı İmar Kanunu'na göre belediye ve mücavir alan sınırları içinde yapılacak yapılar için belediyeden yapı ruhsatı alınması zorunludur. Ruhsatlı yapı, 4708 sayılı Yapı Denetimi Hakkında Kanun'a göre bir yapı denetim kuruluşunun denetiminde yapılır. Sapanca'da bir villa için sıra genellikle şöyledir:"
+            ],
+            liste: [
+              "Tapu ve parsel bilgisi (TKGM Parsel Sorgu).",
+              "Sapanca Belediyesi'nden imar durumu belgesi.",
+              "Göle yakın parselde koruma alanı ve kıyı kenar çizgisinin teyidi (SASKİ ve belediye).",
+              "Zemin etüdü ve mimari ön proje.",
+              "Statik, mekanik ve elektrik projeleri; yapı ruhsatı başvurusu.",
+              "Yapı denetim kuruluşu ile inşaat; bitince yapı kullanma izin belgesi (iskân)."
+            ],
+            sirali: true }
+        ],
+        sss: [
+          { s: "Sapanca'da göl kenarına villa yapılabilir mi?", c: "Göl kıyısında Kıyı Kanunu gereği, kanundaki istisnalar dışında yapı yapılamaz. İçme-Kullanma Suyu Havzalarının Korunmasına Dair Yönetmelik'in 2017 metnine göre maksimum su seviyesinden itibaren 300 metrelik mutlak koruma alanında da zorunlu teknik tesisler dışında yeni yapıya izin verilmez. Daha geride kalan arsalarda ne yapılabileceğini o parselin imar durumu belgesi gösterir." },
+          { s: "İlanda \"villa imarlı\" yazıyorsa yeterli mi?", c: "Hayır. İlandaki ifade bir belge değildir. Yapılaşma koşulları belediyeden alınan imar durumu belgesinde yazar; göle yakın parsellerde koruma alanı ayrıca teyit edilmelidir." },
+          { s: "İmar durumu belgesini nereden alırım?", c: "Sapanca'daki bir parsel için ada ve parsel numarasıyla Sapanca Belediyesi'ne başvurulur. Nazım imar planları Sakarya Büyükşehir Belediyesi'nindir; belge bu planların parsele düşen hükmünü gösterir." },
+          { s: "Zemin etüdü ne zaman yaptırılmalı?", c: "Mimari proje başlamadan. Türkiye Bina Deprem Yönetmeliği'ne göre bina projesi zemin ve temel araştırmasının verileriyle hazırlanır ve temel çözümü bu rapora göre belirlenir." },
+          { s: "Concept Mimarlık bu süreçte ne yapıyor?", c: "Arsanın imar durumunu ve koruma koşullarını birlikte okuyor, mimari projeyi bu koşullara göre hazırlıyor ve ruhsat sürecini takip ediyoruz. Sapanca'daki projelerimizi bu sayfanın altında görebilirsiniz." }
+        ],
+        kaynaklar: [
+          { ad: "İçme-Kullanma Suyu Havzalarının Korunmasına Dair Yönetmelik (Resmî Gazete, 28.10.2017, sayı 30224)", url: "https://www.resmigazete.gov.tr/eskiler/2017/10/20171028-8.htm" },
+          { ad: "3621 sayılı Kıyı Kanunu", url: "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3621&MevzuatTur=1&MevzuatTertip=5" },
+          { ad: "3194 sayılı İmar Kanunu", url: "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3194&MevzuatTur=1&MevzuatTertip=5" },
+          { ad: "5216 sayılı Büyükşehir Belediyesi Kanunu", url: "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5216&MevzuatTur=1&MevzuatTertip=5" },
+          { ad: "4708 sayılı Yapı Denetimi Hakkında Kanun", url: "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4708&MevzuatTur=1&MevzuatTertip=5" },
+          { ad: "5403 sayılı Toprak Koruma ve Arazi Kullanımı Kanunu", url: "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5403&MevzuatTur=1&MevzuatTertip=5" },
+          { ad: "İSU — Sapanca Gölü havza koruma eylem planı ve özel hüküm belirleme projesi", url: "https://isu.gov.tr/content/sapanca-golu-eylem-plani-son-asamaya-geldi" },
+          { ad: "Tapu ve Kadastro Genel Müdürlüğü — Parsel Sorgu", url: "https://parselsorgu.tkgm.gov.tr/" },
+          { ad: "AFAD — Türkiye Deprem Tehlike Haritaları", url: "https://tdth.afad.gov.tr/" },
+          { ad: "Türkiye Bina Deprem Yönetmeliği (Resmî Gazete, 18.03.2018, sayı 30364 mükerrer)", url: "" }
+        ],
+        not: "Bu yazı genel bilgi içindir, hukuki görüş değildir. Mevzuat değişebilir; bir parsel için kesin bilgi imar durumu belgesinden ve ilgili kurumlardan alınır. Yazıyı 8 Aralık 2026'da yukarıdaki kaynaklara göre hazırladık.",
+        hizmetler: ["sapanca-villa-yapimi", "ruhsat-ve-proje-takibi", "mimari-proje"],
+        projeBaslik: "Sapanca'daki projelerimiz",
+        projeler: ["kirkpinar-villa", "st-villa", "sapanca-aqua-hotel", "mt-tanta-is-merkezi", "alacati-gibi-sapanca", "dag-evi"]
+      }
+    ],
+
     /* ---------- GÜNCEL ---------- */
     // link boş ("") bırakılırsa kart tıklanamaz olur.
     news: [

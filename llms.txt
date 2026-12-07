@@ -20,6 +20,10 @@
 - [İç mimarlık ve iç mekân uygulaması](https://www.xn--conceptmimarlk-igc.com.tr/hizmetler/ic-mimarlik-ve-uygulama/): Concept Mimarlık İnşaat iç mekânı tasarlar ve yerinde uygular: konutlarda mutfak, banyo, asma tavan ve gizli ışık; otel, kafe ve mağazalarda mekânın bütün kimliği. Sapanca Aqua Hotel & Spa'nın odaları ve ortak alanları, Serdivan'daki World of Bakery ve Göynüklü Ömer Usta bu işlerden bazıları.
 - [Ruhsat ve proje takibi](https://www.xn--conceptmimarlk-igc.com.tr/hizmetler/ruhsat-ve-proje-takibi/): Bir yapının ruhsatı; imar durumu, zemin etüdü, mimari ve mühendislik projeleri ve yapı denetim sözleşmesiyle belediyeye yapılan başvurunun onaylanmasıyla alınır. Concept Mimarlık İnşaat mimari projeyi çizer; zemin etüdü ve mühendislik projelerinin hazırlanmasını ve belediyedeki proje takibini koordine eder.
 
+## Rehber yazıları
+
+- [Sapanca'da villa yaptırırken imar: arsayı almadan önce neye bakılır?](https://www.xn--conceptmimarlk-igc.com.tr/rehber/sapanca-villa-imar/): Sapanca'da bir arsaya villa yapılıp yapılamayacağını, o parselin imar durumu belgesi ile göl çevresindeki koruma kuralları birlikte belirler. Sapanca Gölü Sakarya ve Kocaeli'ye su verdiği için göle yakın arsalarda yapılaşma İçme-Kullanma Suyu Havzalarının Korunmasına Dair Yönetmelik ile sınırlanır; göl kıyısında ayrıca Kıyı Kanunu uygulanır. Bu yazıda arsayı almadan ve projeye başlamadan önce hangi belgeye, hangi kuruma bakılacağını kaynaklarıyla topladık. (Yayın: 2026-12-08; kaynaklı, fiyat içermez)
+
 ## Tamamlanan projeler
 
 - [Kırkpınar Villa](https://www.xn--conceptmimarlk-igc.com.tr/projeler/kirkpinar-villa/): Sapanca Kırkpınar'da projesini çizip temelinden havuzuna kadar inşa ettiğimiz modern villa. (Kırkpınar, Sapanca / Sakarya, 2024, Tamamlandı)
@@ -54,3 +58,4 @@
 - [Tüm projeler](https://www.xn--conceptmimarlk-igc.com.tr/projeler/): 123 proje (villa, konut, ticari, iç mekân; tasarımlar dahil)
 - [Hakkımızda ve iletişim](https://www.xn--conceptmimarlk-igc.com.tr/hakkimizda/): firma, ofis, hizmetler, sık sorulan sorular
 - [Hizmetler](https://www.xn--conceptmimarlk-igc.com.tr/hizmetler/)
+- [Rehber](https://www.xn--conceptmimarlk-igc.com.tr/rehber/)
