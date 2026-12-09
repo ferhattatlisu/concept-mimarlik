@@ -4328,6 +4328,87 @@
         hizmetler: ["sapanca-villa-yapimi", "ruhsat-ve-proje-takibi", "mimari-proje"],
         projeBaslik: "Sapanca'daki projelerimiz",
         projeler: ["kirkpinar-villa", "st-villa", "sapanca-aqua-hotel", "mt-tanta-is-merkezi", "alacati-gibi-sapanca", "dag-evi"]
+      },
+      {
+        slug: "yapi-ruhsati-ve-iskan",
+        kisa: "Yapı ruhsatı ve iskân",
+        tanim: "İmar durumundan projelere, ruhsat başvurusundan yapı kullanma iznine adımlar ve süreler.",
+        baslik: "Yapı ruhsatı nasıl alınır? İmar durumundan iskâna adım adım",
+        seoBaslik: "Yapı Ruhsatı Nasıl Alınır? Belgeler, Süreler ve İskân",
+        seoAciklama: "Sakarya'da ev ya da villa için yapı ruhsatı: imar durumu, gereken projeler, 30 günlük ruhsat süresi, 2 ve 5 yıl kuralı, iskân. Yönetmeliğe dayanan rehber.",
+        kapak: g("karaman-11"),
+        yayin: "2026-12-09",
+        guncelleme: "2026-12-09",
+        ozet: "İmar planı olan bir yerde, kanun ve yönetmeliğin saydığı istisnalar dışında yapı ruhsatı alınmadan hiçbir yapının inşasına başlanamaz. Ruhsat; parselin imar durumu belgesi ve diğer belgeleri alındıktan, mimari, statik ve tesisat projeleri hazırlandıktan sonra belediyeye başvurularak alınır. Planlı Alanlar İmar Yönetmeliği'ne göre eksiksiz bir başvuruda ruhsat en geç 30 gün içinde verilir; inşaata 2 yıl içinde başlanmalı, yapı 5 yıllık ruhsat süresi içinde bitirilmeli ve bitince yapı kullanma izni (iskân) alınmalıdır. Aşağıda her adımı yönetmeliğin ilgili maddesiyle yazdık.",
+        bolumler: [
+          { baslik: "Ruhsat neden şart, hangi yönetmelik geçerli?",
+            metin: [
+              "Planlı Alanlar İmar Yönetmeliği'ne göre kanun ve yönetmelikle getirilen istisnalar dışında yapı ruhsatı alınmaksızın hiçbir yapının inşasına başlanamaz (madde 54). Bu yönetmelik uygulama imar planı bulunan alanları kapsar (madde 2).",
+              "Büyükşehir ve il belediyeleri kendi imar yönetmeliklerini hazırlayabilir; ancak yönetmeliğin projeler, yapı ruhsatı, yapı kullanma izni ve fenni mesuliyetle ilgili bölümleri planlarla ya da belediye yönetmelikleriyle değiştirilemez (madde 69). Bu yazıdaki adımlar bu bölümlerden gelir; Serdivan'da, Adapazarı'nda ya da Sapanca'da imar planı içindeki bir arsa için de aynıdır.",
+              "İmar planı bulunmayan yerlerde Plansız Alanlar İmar Yönetmeliği uygulanır. Göl çevresi gibi koruma alanlarındaki ek kuralları Sapanca imar rehberimizde ayrıca anlattık."
+            ] },
+          { baslik: "1. Parselin belgeleri: imar durumu ve kot tutanakları",
+            metin: [
+              "İlk adım, arsanın belgelerini almaktır. Yapı sahibi ya da vekili; imar durum belgesi, yol kotu tutanağı, kanal kotu tutanağı ve onaylı jeolojik ve jeoteknik etüt raporunun parsele ilişkin bölümü için dilekçesine aplikasyon krokisini ve tapu kaydını ekleyerek belediyeye başvurur (madde 55).",
+              "Yönetmelik bu belgeler için süre de koyar: imar durum belgesi, etüt raporu örneği ve yol kotu tutanağı en geç iki iş günü, kanal kotu tutanağı en geç beş iş günü içinde verilir. Verilemezse gerekçesi aynı süre içinde yazılı bildirilir (madde 55). Tapu bilgisine belediye TAKBİS üzerinden erişebiliyorsa ayrıca tapu kaydı istenmez; başvuruda parsel bilgilerini yazmak yeterlidir."
+            ] },
+          { baslik: "2. Projeler: kim hazırlar, neler var?",
+            metin: [
+              "Projeler imar durumuna, plana ve yönetmeliğe uygun hazırlanır (madde 57). Temel projeler şunlardır:"
+            ],
+            liste: [
+              "Mimari proje: mimarlar hazırlar. Vaziyet planı, bütün kat planları, çatı planı, en az iki kesit, görünüşler, metrekare cetveli, toprak kazı hesabı ve otopark, sığınak ve ağaç hesaplarını içerir.",
+              "Zemin ve temel etüdü raporu ile statik proje: statik projeyi inşaat mühendisleri, mimari projeye ve zemin etüdüne uygun olarak hazırlar.",
+              "Mekanik tesisat projesi (makine mühendisleri) ve elektrik tesisat projesi (elektrik ya da elektronik alanındaki mühendisler).",
+              "Yapı aplikasyon projesi: binanın arsaya yerleşimini ülke koordinat sistemine göre gösterir; harita mühendisleri hazırlar.",
+              "Mimari projeye ayrıca asansör avan projesi, ısı ve su yalıtımı ile gürültüye karşı korunma proje ya da raporları eklenir. Belediye yapıya göre peyzaj projesi isteyebilir; peyzaj projesi ruhsat onayından sonra bir ay içinde de sunulabilir."
+            ] },
+          { baslik: "3. Başvuru ve inceleme: 15 gün, 30 gün",
+            metin: [
+              "Projeler basılı olarak beş takım halinde ve ayrıca elektronik ortamda belediyeye verilir. 4708 sayılı Yapı Denetimi Hakkında Kanun'a tabi yapılarda, yapı denetim kuruluşunun denetçi mimar ve mühendislerinin projeleri inceleyip uygun görüş vermiş olması zorunludur (madde 57).",
+              "Belediye projeleri başvurudan itibaren en geç on beş gün içinde inceler. Eksik ya da yanlış yoksa yapı ruhsatı başvuru tarihinden itibaren en geç otuz gün içinde verilir. Eksik varsa projeler, bütün eksikler gerekçeleriyle yazılı olarak belirtilip bu süre içinde geri verilir; eksikler tamamlanınca ruhsat en geç on beş gün içinde düzenlenir (madde 57).",
+              "Parselin bütün maliklerinin muvafakati olmadan ruhsat düzenlenmez; parselde ruhsatsız bir yapı varsa, yapı kayıt belgesi olan yapılar dışında, o yapı ruhsata bağlanmadan ya da yıkılmadan yeni ruhsat verilmez (madde 55)."
+            ] },
+          { baslik: "4. Ruhsattan sonra: 2 yıl ve 5 yıl kuralı",
+            metin: [
+              "Ruhsat tarihinden itibaren 2 yıl içinde inşaata başlanmazsa ya da yapı 5 yıllık ruhsat süresi içinde bitirilmez ve süresi içinde ruhsat yenilenmezse yapı ruhsatsız sayılır (madde 54).",
+              "Ruhsat süresi içinde başvurulursa ruhsat, ilk ruhsat tarihindeki plan ve mevzuata göre beş yıl uzatılarak yenilenir; süre uzatımı en çok iki kez yapılabilir (madde 54)."
+            ] },
+          { baslik: "5. İnşaat sırasında denetim",
+            metin: [
+              "Fenni mesuller şu aşamalarda yapı yerinde bulunur ve yaptıkları kontrolü yapı denetim defterine işler: aplikasyon; hafriyat ve zemin hazırlığı; temelin tamamlanması ve temel vizesi; temel ve çatı dahil her katın kalıp, demir ve beton dökümü; su ve ısı yalıtımı vizesi; malzemenin standartlara uygunluğu; tesisat, elektrik ve kanalizasyon vizeleri (madde 68). Yapı denetimine tabi yapılarda bu denetimi yapı denetim kuruluşu yürütür.",
+              "Kanal kotu tutanağı ruhsat sırasında henüz yoksa, temel üstü vizesinde belediyeye verilmesi gerekir (madde 55)."
+            ] },
+          { baslik: "6. Yapı kullanma izni (iskân)",
+            metin: [
+              "Yapı bitince, kullanılabilmesi için ruhsatı veren belediyeden yapı kullanma izni alınır. Başvuruya fenni mesullerin ya da yapı denetim kuruluşunun yapının projeye, fen ve sağlık kurallarına uygun yapıldığını gösteren raporu, enerji kimlik belgesi ve yapının fotoğrafları eklenir (madde 64).",
+              "Yapı mevzuata uygunsa yapı kullanma izin belgesi 30 gün içinde düzenlenir; değilse eksiklerin giderilmesi istenir. İzin, 5 yıllık ruhsat süresi içinde alınmalıdır. Kullanma izni alınmayan yapılar elektrik, su, kanalizasyon, haberleşme ve benzeri hizmetlerden yararlanamaz (madde 64)."
+            ] },
+          { baslik: "Ruhsat gerekmeyen işler",
+            metin: [
+              "Her iş ruhsat gerektirmez. Basit tamir ve tadiller; balkonlardaki açılır kapanır cam paneller; korkuluk, pergola, çardak ve kameriye yapımı; bölme duvar, bahçe duvarı, duvar kaplaması, baca, saçak ve çatı gibi elemanların tamiri ve pencere değişimi ruhsata tabi değildir (madde 59).",
+              "Taşıyıcı sistemi etkilemeyen ısı yalıtımı ya da binanın kendi ihtiyacı için güneş enerjisi sistemi gibi bazı işler de ruhsat istemez; ancak bunlar için uygulama projesi ve fenni mesuliyet taahhüdüyle belediyeden izin alınması gerekir (madde 59)."
+            ] }
+        ],
+        sss: [
+          { s: "Yapı ruhsatı ne kadar sürede çıkar?", c: "Planlı Alanlar İmar Yönetmeliği'ne göre belediye projeleri en geç 15 günde inceler; eksik yoksa ruhsat başvurudan itibaren en geç 30 gün içinde verilir. Projeleri hazırlamak için gereken süre buna dahil değildir." },
+          { s: "Yapı ruhsatı ne kadar süre geçerli?", c: "İnşaata ruhsat tarihinden itibaren 2 yıl içinde başlanmalı, yapı 5 yıllık ruhsat süresi içinde tamamlanmalıdır. Süresi içinde başvurulursa ruhsat 5 yıl uzatılabilir; uzatma en çok iki kez yapılır." },
+          { s: "Bahçeye pergola ya da çardak yapmak için ruhsat gerekir mi?", c: "Hayır. Pergola, çardak, kameriye, korkuluk ve bahçe duvarı yapımı ile basit tamir ve tadiller yönetmeliğe göre ruhsata tabi değildir (madde 59). Bulunduğunuz yerin plan notlarında ayrıca bir kural olup olmadığını belediyeden sorabilirsiniz." },
+          { s: "İskân almadan evde oturulabilir mi?", c: "Yönetmeliğe göre kullanma izni alınmayan yapılar elektrik, su, kanalizasyon ve haberleşme gibi hizmetlerden yararlanamaz. İskân, yani yapı kullanma izni, 5 yıllık ruhsat süresi içinde alınmalıdır." },
+          { s: "Ruhsat başvurusunu kim yapar?", c: "Başvuruyu yapı sahibi ya da vekili yapar. Projeleri mimar ve mühendisler hazırlar; yapı denetimine tabi yapılarda yapı denetim kuruluşunun uygun görüşü gerekir. Concept Mimarlık olarak mimari projeyi çiziyor, diğer projeleri ve belediyedeki takibi koordine ediyoruz." }
+        ],
+        kaynaklar: [
+          { ad: "Planlı Alanlar İmar Yönetmeliği (Resmî Gazete, 03.07.2017, sayı 30113; 1 Temmuz 2026'ya kadarki değişikliklerle), madde 2, 54, 55, 57, 59, 64, 68, 69", url: "" },
+          { ad: "3194 sayılı İmar Kanunu", url: "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3194&MevzuatTur=1&MevzuatTertip=5" },
+          { ad: "4708 sayılı Yapı Denetimi Hakkında Kanun", url: "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4708&MevzuatTur=1&MevzuatTertip=5" },
+          { ad: "Binalarda Enerji Performansı Yönetmeliği (Resmî Gazete, 05.12.2008, sayı 27075)", url: "" },
+          { ad: "Türkiye Bina Deprem Yönetmeliği (Resmî Gazete, 18.03.2018, sayı 30364 mükerrer)", url: "" },
+          { ad: "Tapu ve Kadastro Genel Müdürlüğü — Parsel Sorgu", url: "https://parselsorgu.tkgm.gov.tr/" }
+        ],
+        not: "Bu yazı genel bilgi içindir, hukuki görüş değildir. Belediyeler yapının özelliğine göre ek proje ya da belge isteyebilir; harç ve ücretler için ilgili belediyeye başvurun. Yazıyı 9 Aralık 2026'da, Planlı Alanlar İmar Yönetmeliği'nin 1 Temmuz 2026'ya kadarki değişikliklerle birlikte metnine göre hazırladık.",
+        hizmetler: ["ruhsat-ve-proje-takibi", "mimari-proje", "anahtar-teslim-insaat"],
+        projeBaslik: "Biten ve devam eden projelerimizden",
+        projeler: ["karaman-villa", "kirkpinar-villa", "ks-villa", "concept-15", "concept-12-bozaci", "concept-life-12"]
       }
     ],
 
