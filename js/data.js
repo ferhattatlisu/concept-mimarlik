@@ -4409,6 +4409,92 @@
         hizmetler: ["ruhsat-ve-proje-takibi", "mimari-proje", "anahtar-teslim-insaat"],
         projeBaslik: "Biten ve devam eden projelerimizden",
         projeler: ["karaman-villa", "kirkpinar-villa", "ks-villa", "concept-15", "concept-12-bozaci", "concept-life-12"]
+      },
+      {
+        slug: "imar-durumu-nasil-okunur",
+        kisa: "İmar durumu nasıl okunur?",
+        tanim: "TAKS, emsal (KAKS), bahçe mesafeleri, yapı nizamı, kat adedi ve bina yüksekliği: belgedeki rakamlar ne anlama gelir?",
+        baslik: "İmar durumu belgesi nasıl okunur? TAKS, emsal, çekme mesafesi ve kat yüksekliği",
+        seoBaslik: "İmar Durumu Nasıl Okunur? TAKS, Emsal ve Çekme Mesafesi",
+        seoAciklama: "Arsa almadan önce imar durumundaki TAKS, emsal (KAKS), bahçe mesafeleri, kat adedi ve bina yüksekliğini okuyun. Yönetmeliğe dayanan, örnek hesaplı rehber.",
+        kapak: g("ns-villa-04"),
+        yayin: "2026-12-11",
+        guncelleme: "2026-12-11",
+        ozet: "İmar durumu belgesi, bir parsele hangi kullanımda, ne büyüklükte ve kaç katlı yapı yapılabileceğini gösterir. Okurken en önemli rakamlar taban alanı kat sayısı (TAKS), katlar alanı kat sayısı (KAKS, emsal), bahçe yani çekme mesafeleri, yapı nizamı ve kat adedi ya da bina yüksekliğidir. Bu değerler önce imar planından gelir; plan bir şey söylemiyorsa Planlı Alanlar İmar Yönetmeliği uygulanır: ön bahçe en az 5, yan ve arka bahçe en az 3 metredir; ayrık ve blok nizamda TAKS %40'ı geçemez.",
+        bolumler: [
+          { baslik: "İmar durumu belgesi nedir, nereden alınır?",
+            metin: [
+              "İmar durum belgesi, parselin imar planındaki kullanım kararını (konut, ticaret gibi) ve yapılaşma koşullarını gösteren belgedir. Parselin bağlı olduğu belediyeden alınır: yapı sahibi ya da vekili dilekçesine aplikasyon krokisini ekleyerek başvurur, belge en geç iki iş günü içinde verilir (madde 55). Belgenin ruhsat sürecindeki yerini yapı ruhsatı rehberimizde anlattık.",
+              "Belgedeki rakamlar önce uygulama imar planından ve plan notlarından gelir. Yönetmelikteki değerlerin çoğu \"planda aksine bir hüküm yoksa\" uygulanır; bu yüzden aynı mahalledeki iki parselin koşulları farklı olabilir. Büyükşehir ve il belediyeleri kendi imar yönetmeliklerini de çıkarabilir (madde 69). İmar planı olmayan yerlerde Plansız Alanlar İmar Yönetmeliği geçerlidir (madde 2)."
+            ] },
+          { baslik: "TAKS: binanın zemine oturduğu alan",
+            metin: [
+              "Taban alanı, bahçedeki eklenti ve müştemilat dâhil yapıların zemin üzerinde kalan kısmının parseldeki izdüşümüdür. TAKS (taban alanı kat sayısı) bu alanın imar parseli alanına oranıdır (madde 4). Hesap net imar parseli alanı üzerinden yapılır (madde 5).",
+              "Örnek: 1.000 m² parselde TAKS 0,25 ise bina zemine en çok 250 m² oturabilir. Arazi eğimliyse zemin üstünde kalan bodrum katların izdüşümü de zemin katla birlikte TAKS'a sayılır (madde 4).",
+              "Planda TAKS açıkça belirlenmemişse ayrık ya da blok nizamda TAKS %40'ı geçemez (madde 5; 1 Temmuz 2026 değişikliği). Planda taban alanı belirlenmemişse TAKS'a ve bahçe mesafelerine göre bulunan taban alanlarından küçük olanı uygulanır (madde 20).",
+              "Ana yapıyla bütünleşik olmayan ve bahçe alanının %20'sini geçmeyen kameriye, pergola, sundurma, süs havuzu ve açık havuzlar; bahçe ve istinat duvarları, açık otoparklar ve giriş saçakları taban alanına dâhil edilmez (madde 20)."
+            ] },
+          { baslik: "KAKS (emsal): toplam inşaat hakkı",
+            metin: [
+              "KAKS ya da emsal, yapının bütün kat alanları toplamının imar parseli alanına oranıdır (madde 4). Katlar alanına bodrum kat, asma kat, çatı arası piyesi ile açık ve kapalı çıkmalar dâhil, kullanılabilen bütün katlar girer (madde 21).",
+              "Örnek: 1.000 m² parselde emsal 0,50 ise bütün katların toplamı en çok 500 m² olabilir. Planda emsal verilmemişse katlar alanı, TAKS ile kat adedinin çarpılmasıyla bulunur (madde 21): TAKS 0,25 ve 2 kat için bu oran 0,50 olur.",
+              "Bazı alanlar emsale sayılmaz: otopark alanları, bina için gerekli asgari sığınak, ısıtma ve tesisat alanları ile bağımsız bölüm net alanının %20'sini geçmemek koşuluyla açık çıkma şartını taşıyan balkonlar ve merdiven evi bunlardandır (madde 22).",
+              "Ancak yönetmeliğin ayrıca saydığı istisnalar dışında, emsal harici alanların toplamı emsale esas alanın %30'unu aşamaz (madde 5). Bu yüzden bir evin toplam inşaat alanı emsal alanından büyük çıkabilir; bir projede ya da ilanda hangi metrekarenin söylendiğine dikkat edin."
+            ] },
+          { baslik: "Bahçe (çekme) mesafeleri ve yapı nizamı",
+            metin: [
+              "Yapı yaklaşma mesafesi, binanın yola ve komşu parsellere en fazla yaklaşabileceği mesafedir; planda, planda yoksa yönetmelikte belirlenir (madde 4). Planda aksine bir hüküm yoksa ön bahçe ile yol kenarına ve kamusal alanlara komşu bahçe mesafeleri en az 5 metre, yan ve arka bahçe mesafeleri en az 3 metredir (madde 23).",
+              "Yola cephesi olan bütün bahçeler ön bahçe sayılır (madde 4). Bu yüzden iki yola bakan bir köşe parselde, planda aksi yoksa iki yol tarafında da 5 metrelik mesafe bırakılır.",
+              "Zemin üstündeki bodrumlar dâhil dörtten fazla katlı binalarda yan ve arka bahçe mesafesi, 4 katın üzerindeki her kat için 0,50 metre artar (madde 23). İki ya da üç katlı bir villada bu artış uygulanmaz.",
+              "Yapı nizamı da belgede yazar: ayrık nizamda bina hiçbir yanından komşu binaya bitişmez; bitişik nizamda bir ya da daha fazla komşu binaya bitişir; blok nizamda ölçüleri belirlenmiş bir kitle yapılır, bir yanı bitişik diğer yanı ayrık ikiz evler de blok nizam sayılır (madde 4).",
+              "Bahçe mesafeleri içinde kapalı mekân oluşturmayan, katlı olmayan kameriye, pergola, süs havuzu, çocuk bahçesi ve oyun ya da spor amaçlı bahçe düzenlemeleri yapılabilir. Yan ve arka bahçelerde, zeminin altında kalmak ve parsel sınırını aşmamak koşuluyla su deposu, otopark ve zorunlu sığınak yapılabilir (madde 23)."
+            ] },
+          { baslik: "Kat adedi, bina yüksekliği ve kot",
+            metin: [
+              "Bina yüksekliği, binanın kot aldığı noktadan saçak seviyesine kadar olan yüksekliktir (madde 4); plan notlarında çoğu zaman \"Hmax\" ya da \"Yençok\" diye yazılır. Planda bina yüksekliği ya da kat adedi verilir; belgede hangisinin yazdığına bakın.",
+              "Kot, yüksekliğin ölçülmeye başladığı noktadır. Planda aksi yoksa yoldan kotlandırma esastır (madde 10): kot, parselin kot aldığı yol cephesinde bina köşeleri hizasındaki en yüksek tretuvar seviyesinden verilir; tretuvar seviyesi, kırmızı kota göre belirlenen yol seviyesinin 0,18 metre üstü kabul edilir (madde 11). Kırmızı kot, planda gösterilen yolun kullanıma hazır kotudur ve kat adedi bu kota göre belirlenir (madde 4).",
+              "Eğimli arsalarda kot ve tesviye ayrıca kurallara bağlıdır (madde 12–18). Bu yüzden belediyeden yol kotu tutanağını da alın; binanın yoldan ve bahçeden görünen yüksekliği bu kurallara göre hesaplanır.",
+              "Kat yükseklikleri, planda daha fazlası belirlenmemişse döşemeden döşemeye en fazla konut bölgelerinde 3,60 metre, bodrum hariç 3 katı geçmeyen binalarda 4,00 metredir (madde 28).",
+              "Planın izin verdiğinden daha az katlı bina yapılabilir. Ancak sonradan kat eklemek istenirse temel, statik, yangın ve enerji çözümlerinin baştan planın izin verdiği en yüksek duruma göre yapılmış olması gerekir; bu yüzden ileride kat eklemeyi düşünüyorsanız bunu projeye başlarken söyleyin (madde 25)."
+            ] },
+          { baslik: "Örnek: 600 m²'lik bir villa arsasını okumak",
+            metin: [
+              "Varsayalım belediyeden aldığınız belgede şunlar yazıyor: konut alanı, ayrık nizam, 2 kat, TAKS 0,25, KAKS 0,50, ön bahçe 5 metre, yan ve arka bahçe 3 metre. Bu rakamlar yalnızca örnektir; kendi parselinizinkiler farklı olabilir."
+            ],
+            liste: [
+              "Zemine oturan alan: 600 × 0,25 = en çok 150 m².",
+              "Bütün katların toplamı (emsal alanı): 600 × 0,50 = en çok 300 m²; yani iki katın her biri yaklaşık 150 m² olabilir.",
+              "Bina, yola bakan sınırdan en az 5 metre, yan ve arka sınırlardan en az 3 metre içeride kalır. Dar ya da uzun bir parselde bu mesafeler 150 m²'yi sığdırmaya izin vermeyebilir; bina hem TAKS'a hem bahçe mesafelerine uymak zorunda olduğu için hangisi daha küçük alan bırakıyorsa o belirleyici olur.",
+              "Emsal harici alanların toplamı, yönetmeliğin ayrıca saydığı istisnalar (bodrumdaki zorunlu otoparkın iki katı, asgari sığınak ve tesisat alanları gibi) dışında, 300 m²'nin %30'u olan 90 m²'yi geçemez.",
+              "Planda aksi yoksa bodrum hariç 3 katı geçmeyen bu konutta kat yüksekliği döşemeden döşemeye en fazla 4,00 metre olabilir."
+            ] },
+          { baslik: "Arsa almadan önce belgede nelere bakmalı?",
+            liste: [
+              "Kullanım kararı: parsel konut, ticaret ya da başka bir kullanım için mi ayrılmış; bir kısmı yol, park gibi kamu kullanımına ayrılmış mı?",
+              "Yapılaşma koşulları: TAKS, emsal, kat adedi ya da bina yüksekliği, yapı nizamı ve bahçe mesafeleri.",
+              "Plan notları: belgede ya da ekinde yazan notlar, yönetmelikteki genel değerlerin yerine geçebilir.",
+              "Kademe hattı: bir parsele birden fazla yapılaşma koşulu düşüyorsa sınırını plandaki kademe hattı gösterir (madde 4).",
+              "Koruma alanları: Sapanca Gölü çevresi gibi içme suyu havzalarında ek kurallar vardır; bunları Sapanca imar rehberimizde anlattık.",
+              "Tarih: planlar değişebilir; arsayı almadan ve proje çizdirmeden önce güncel tarihli belge isteyin."
+            ] }
+        ],
+        sss: [
+          { s: "TAKS ile KAKS (emsal) arasındaki fark nedir?", c: "TAKS, binanın zemine oturduğu alanın parsel alanına oranıdır; KAKS ya da emsal ise bütün katların toplam alanının parsel alanına oranıdır. 1.000 m² parselde TAKS 0,30 ve emsal 0,60 ise bina zemine en çok 300 m² oturur, bütün katların toplamı da en çok 600 m² olur." },
+          { s: "İmar durumunda TAKS yazmıyorsa ne olur?", c: "Planlı Alanlar İmar Yönetmeliği'ne göre ayrık ya da blok nizamda, planda açıkça belirlenmemişse TAKS %40'ı geçemez. Emsal de verilmemişse katlar alanı TAKS ile kat adedinin çarpılmasıyla bulunur; taban alanı ayrıca bahçe mesafelerine sığmalıdır." },
+          { s: "Çekme mesafesi kaç metre olmalı?", c: "Planda aksine bir hüküm yoksa ön bahçe ve yola komşu bahçeler en az 5 metre, yan ve arka bahçeler en az 3 metredir. Zemin üstündeki bodrumlar dâhil dörtten fazla katlı binalarda yan ve arka mesafe, 4 katın üzerindeki her kat için 0,50 metre artar." },
+          { s: "Bodrum ve balkonlar emsale dâhil mi?", c: "Bodrum katlar katlar alanına dâhildir; ancak otopark, asgari sığınak ve tesisat alanları ile bağımsız bölüm net alanının %20'sini geçmeyen açık balkonlar ve merdiven evi emsale sayılmaz. Yönetmeliğin ayrıca saydığı istisnalar dışında emsal harici alanların toplamı emsale esas alanın %30'unu geçemez." },
+          { s: "Bahçeye pergola ya da süs havuzu yapılabilir mi?", c: "Evet. Kapalı mekân oluşturmayan, katlı olmayan kameriye, pergola, süs havuzu, çocuk bahçesi ve oyun ya da spor amaçlı düzenlemeler bahçe mesafeleri içinde de yapılabilir. Ana yapıyla bütünleşik olmayan bu tür kullanımlar ile açık havuzlar, bahçe alanının %20'sini geçmeyen kısmıyla taban alanına sayılmaz." }
+        ],
+        kaynaklar: [
+          { ad: "Planlı Alanlar İmar Yönetmeliği (Resmî Gazete, 03.07.2017, sayı 30113; 1 Temmuz 2026'ya kadarki değişikliklerle), madde 2, 4, 5, 10, 11, 12–18, 20, 21, 22, 23, 25, 28, 55, 69", url: "" },
+          { ad: "3194 sayılı İmar Kanunu", url: "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3194&MevzuatTur=1&MevzuatTertip=5" },
+          { ad: "Plansız Alanlar İmar Yönetmeliği", url: "" },
+          { ad: "Tapu ve Kadastro Genel Müdürlüğü — Parsel Sorgu", url: "https://parselsorgu.tkgm.gov.tr/" }
+        ],
+        not: "Bu yazı genel bilgi içindir, hukuki görüş değildir. Rakamlı örnekler varsayımsaldır; parselinizin koşulları imar planına, plan notlarına ve belediyenin imar yönetmeliğine göre değişir, bunun için belediyeden güncel imar durum belgesi alın. Yazıyı 11 Aralık 2026'da, Planlı Alanlar İmar Yönetmeliği'nin 1 Temmuz 2026'ya kadarki değişikliklerle birlikte metnine göre hazırladık.",
+        hizmetler: ["mimari-proje", "villa-projesi-ve-yapimi", "ruhsat-ve-proje-takibi"],
+        projeBaslik: "Villa projelerimizden",
+        projeler: ["ns-villa", "st-villa", "ks-villa", "ma-villa", "kirkpinar-villa", "karaman-villa"]
       }
     ],
 
