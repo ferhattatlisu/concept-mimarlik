@@ -215,6 +215,10 @@
     return list.length > n ? names.join(", ") + " ve diğerleri" : joinTr(names);
   }
   function setMeta(title, desc) {
+    // 60 karakteri geçen başlık arama sonucunda kesilir: önce ekteki "Sakarya", yetmezse ek tümüyle düşer
+    // (Google site adını zaten ayrı gösteriyor; 25 Ara 2026)
+    if (title.length > 60) title = title.replace(/( \| Concept Mimarlık) Sakarya$/, "$1");
+    if (title.length > 60) title = title.replace(/ \| Concept Mimarlık$/, "");
     doc.title = title;
     var md = $('meta[name="description"]');
     if (md && desc) md.setAttribute("content", desc);
@@ -229,7 +233,7 @@
     var state = p.status || stateOf(p);
     var d = [t, p.location ? p.location.replace(" / ", ", ") + "." : "", state && state !== "Tasarım" ? state + "." : ""].filter(Boolean).join(" ");
     // Firma adı yalnızca sığarsa eklenir
-    return d.length + 32 <= 160 ? d + " Concept Mimarlık İnşaat, Serdivan." : clip(d);
+    return d.length + 35 <= 160 ? d + " Concept Mimarlık İnşaat, Serdivan." : clip(d);
   }
   // "Yer · Yıl" satırı; yeri henüz bilinmeyen projede yalnızca yıl görünür.
   function placeYear(p) { return esc([p.location, p.year].filter(Boolean).join(" · ")); }
